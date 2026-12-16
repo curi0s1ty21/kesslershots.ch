@@ -28,7 +28,7 @@ class Refs(html.parser.HTMLParser):
             self.template_depth -= 1
 
     def handle_starttag(self, tag, attrs):
-        # <template> content is not rendered, like the offline blog.
+        # <template> content is not rendered.
         if tag == "template":
             self.template_depth += 1
         if self.template_depth:

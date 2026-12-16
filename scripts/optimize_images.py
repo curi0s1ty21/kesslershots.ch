@@ -22,7 +22,7 @@ OUT = ROOT / "assets" / "img"
 PHOTO_WIDTHS = [160, 320, 640, 960, 1280, 1600, 1920, 2560, 3200, 3840]
 LOGO_WIDTHS = [96, 192, 288]
 # Used by site/assets/site.css, not by an <img>.
-CSS_IMAGES = ["Bruecke.jpeg"]
+CSS_IMAGES = ["Kuss-Stirn-Garten.jpg"]
 
 IMG = r"""<img\b(?:[^>"']|"[^"]*"|'[^']*')*>"""
 # Comments and finished <picture> elements match first and are kept as they are.
@@ -32,6 +32,9 @@ TAG = re.compile(rf"<!--.*?-->|<picture>.*?</picture>|{IMG}", re.S)
 def sizes_for(tag):
     """How wide an image is on screen, from its classes. Must follow the layout."""
     rules = [
+        (r"\bblog-hero\b", "(min-width: 1024px) 896px, 100vw"),
+        (r"\bblog-figure\b", "(min-width: 768px) 720px, 100vw"),
+        (r"\bblog-card\b", "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"),
         (r"\bh-24\b", "96px"),
         (r"\bh-20\b", "80px"),
         (r"\bh-16\b", "64px"),
@@ -42,8 +45,8 @@ def sizes_for(tag):
         (r"\bh-72\b", "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"),
         (r"\bh-(44|48)\b", "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"),
         (r"\bh-auto\b", "(min-width: 1024px) 720px, 100vw"),
-        (r"Hochzeit7", "(min-width: 1280px) 1248px, 100vw"),
-        (r"Hochzeit[13]\.|Brautpaar-See-Herbst|Braut-Fenster-Ruecken", "(min-width: 768px) 50vw, 100vw"),
+        (r"\bfeature-img\b", "(min-width: 1280px) 1248px, 100vw"),
+        (r"Brautpaar-See-Herbst|Braut-Fenster-Ruecken", "(min-width: 768px) 50vw, 100vw"),
         (r"Aline2", "(min-width: 1024px) 40vw, 100vw"),
     ]
     for pattern, sizes in rules:
@@ -173,12 +176,15 @@ def picture(page, tag, library):
     sizes = sizes_for(tag)
     new_src = info["fallback"] or "/" + file.relative_to(ROOT).as_posix()
     width, height = info["size"]
-    hero = "Brautpaar-See-Herbst" in tag and "max-h-[420px]" in tag
+    # The first big image of a page loads at once: the home page photo, a post's title image.
+    hero = ("Brautpaar-See-Herbst" in tag and "max-h-[420px]" in tag) or "blog-hero" in tag
     eager = re.search(r"\bh-(24|20)\b", tag) or hero
     attrs = f'width="{width}" height="{height}" decoding="async"'
     attrs += ' fetchpriority="high"' if hero else ""
     attrs += "" if eager else ' loading="lazy"'
 
+    # These attributes are set here; drop any the page already had.
+    tag = re.sub(r'\s(width|height|decoding|loading|fetchpriority)="[^"]*"', "", tag)
     img = tag.replace(f'src="{src}"', f'src="{new_src}"')
     img = re.sub(r"\s*/?>$", f" {attrs}>", img)
 

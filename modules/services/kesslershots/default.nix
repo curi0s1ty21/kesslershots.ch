@@ -19,6 +19,9 @@
       name = "kesslershots-site";
     };
     isSet = value: value != null && value != "";
+    # Old addresses (the former blog, pages of the previous site) -> new ones.
+    # scripts/serve.py reads the same file.
+    redirects = builtins.fromJSON (builtins.readFile ../../../server/redirects.json);
     telegram = isSet cfg.telegramBotToken && isSet cfg.telegramChatId;
   in {
     config = lib.mkIf cfg.enabled (lib.mkMerge [
@@ -42,16 +45,26 @@
             ];
             root = site;
             # Behind SWAG, an absolute redirect would expose the internal port.
-            # Compression: the stylesheet is 2.9 MB uncompressed, the place list 170 kB.
+            # Compression: the place list for the offer page is 170 kB uncompressed.
             extraConfig = ''
               absolute_redirect off;
               gzip on;
               gzip_types text/css image/svg+xml application/json application/javascript;
+              error_page 404 /404.html;
             '';
-            locations."= /api/contact" = {
-              proxyPass = "http://127.0.0.1:${toString cfg.contactPort}";
-              extraConfig = "client_max_body_size 64k;";
-            };
+            locations =
+              {
+                "= /api/contact" = {
+                  proxyPass = "http://127.0.0.1:${toString cfg.contactPort}";
+                  extraConfig = "client_max_body_size 64k;";
+                };
+                # Photos and fonts rarely change, so browsers may keep them a week.
+                # Pages, CSS and JS are revalidated on every visit.
+                "~* ^/assets/.+\\.(avif|webp|png|jpe?g|svg|woff2)$" = {
+                  extraConfig = "expires 7d;";
+                };
+              }
+              // lib.mapAttrs' (from: to: lib.nameValuePair "= \"${from}\"" {return = "301 ${to}";}) redirects;
           };
         };
 

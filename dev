@@ -21,6 +21,9 @@ case "${1:-help}" in
   links)
     exec python3 scripts/check_links.py
     ;;
+  css)
+    exec python3 scripts/purge_css.py
+    ;;
   compare)
     exec python3 scripts/compare_live.py
     ;;
@@ -42,6 +45,7 @@ Usage: ./dev <command>
   serve [--port N]  Serve site/ on http://localhost:7979
   images            Create image sizes for new images in site/ and use them (needs Pillow)
   links             List links and images in site/ that lead nowhere
+  css               Rebuild assets/tailwind.css with only the classes the site uses
   compare           List files in site/ that differ from the old live site
   mirror            Replace site/ with the old live site, discarding every change
   plugin-check      Format the Nix files and run the Neo plugin checks (needs Nix)

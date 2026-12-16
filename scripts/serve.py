@@ -2,7 +2,9 @@
 """Serve site/ locally, behaving like production.
 
 Paths are case-sensitive, a directory without index.html answers 403 instead of
-a file listing, and nothing is cached, so an edit shows on the next reload.
+a file listing, and nothing is cached, so an edit shows on the next reload. Old
+addresses redirect like on the server (server/redirects.json), and missing pages
+get 404.html.
 
 The contact form works too. Messages are saved in .data/contact/ and go to Telegram
 only if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set in the environment.
@@ -10,9 +12,11 @@ only if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set in the environment.
 
 import argparse
 import http.server
+import json
 import os
 import pathlib
 import sys
+import urllib.parse
 
 PROJECT = pathlib.Path(__file__).resolve().parent.parent
 ROOT = PROJECT / "site"
@@ -27,11 +31,34 @@ FORM = contact_server.ContactForm(
     os.environ.get("TELEGRAM_CHAT_ID", ""),
     os.environ.get("TELEGRAM_API_BASE"),
 )
+REDIRECTS = json.loads((PROJECT / "server" / "redirects.json").read_text())
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
+
+    def send_head(self):
+        path = urllib.parse.unquote(urllib.parse.urlsplit(self.path).path)
+        if path in REDIRECTS:
+            self.send_response(301)
+            self.send_header("Location", REDIRECTS[path])
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return None
+        return super().send_head()
+
+    def send_error(self, code, message=None, explain=None):
+        page = ROOT / "404.html"
+        if code != 404 or not page.is_file():
+            return super().send_error(code, message, explain)
+        body = page.read_bytes()
+        self.send_response(404)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
 
     def do_POST(self):
         if self.path == contact_server.PATH:

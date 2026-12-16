@@ -34,6 +34,8 @@ FIELDS = {
     "partner_lastname": ("Nachname Partner/in", 200, False),
     "email": ("E-Mail", 320, True),
     "phone": ("Telefon", 100, True),
+    "wedding_date": ("Hochzeitsdatum", 40, False),
+    "location": ("Ort / Location", 300, False),
     "subject": ("Titel", 300, False),
     "package": ("Paket", 100, True),
     "intent": ("Anliegen", 100, True),

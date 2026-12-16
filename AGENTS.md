@@ -6,9 +6,13 @@ This repo is the website kesslershots.ch (`site/`), its developer tools (`./dev`
 
 - `site/` is the document root. Paths are case-sensitive.
 - `./dev serve` serves it and the contact form on http://localhost:7979. `./dev links` lists references that lead nowhere.
+- Pages load `site/assets/tailwind.css`, which holds only the Tailwind classes in use. After adding Tailwind classes, run `./dev css`. Tailwind 2.2 has no arbitrary values like `h-[28rem]`: put those in `site/assets/site.css`.
 - New images: add a plain `<img>`, then run `./dev images`. `sizes_for` in `scripts/optimize_images.py` must match the layout.
 - `server/contact_server.py` receives the contact form. It saves first, then notifies Telegram. It uses only the standard library, and its log must not contain form contents or the bot token.
-- The blog is offline: `offline/blog/` and `<template data-offline="blog">`. Do not add links to it. See README.md.
+- The blog is in `site/blog/`; README.md says how to add a post.
+- Moved or removed a page? Add the old address to `server/redirects.json` and update `site/sitemap.xml`.
+- Menu and footer are the same on every page. Change them on all pages at once. The Impressum is linked only from the footer.
+- Photos on the site must be Kesslershots' own and show couples who agreed to publication.
 - `./dev mirror` replaces `site/` with the old live site and discards every change. `./dev compare` is only useful against that old site.
 
 ## Before you change the plugin

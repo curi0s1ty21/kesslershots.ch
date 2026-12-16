@@ -1,14 +1,26 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de-CH">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kontakt | Kesslershots – Hochzeitsfotografie Ostschweiz</title>
-  <link href="/assets/vendor/tailwind-2.2.19.min.css" rel="stylesheet">
+  <title>Kontakt | Hochzeitsfotograf St. Gallen – Kesslershots</title>
+  <meta name="description" content="Fragt euer Hochzeitsdatum an: Kesslershots, Hochzeitsfotografie in St. Gallen, Rheintal, Appenzell und am Bodensee. Antwort meist innert 24 Stunden.">
+  <link rel="canonical" href="https://kesslershots.ch/kontakt.html">
+  <meta property="og:site_name" content="Kesslershots">
+  <meta property="og:locale" content="de_CH">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kontakt | Hochzeitsfotograf St. Gallen – Kesslershots">
+  <meta property="og:description" content="Fragt euer Hochzeitsdatum an: Kesslershots, Hochzeitsfotografie in St. Gallen, Rheintal, Appenzell und am Bodensee. Antwort meist innert 24 Stunden.">
+  <meta property="og:url" content="https://kesslershots.ch/kontakt.html">
+  <meta property="og:image" content="https://kesslershots.ch/assets/img/og-kesslershots.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="/assets/img/logo-neu-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/img/logo-neu-192.png">
+  <meta name="theme-color" content="#1f2937">
+  <link href="/assets/tailwind.css" rel="stylesheet">
   <link href="/assets/site.css" rel="stylesheet">
   <script src="/assets/motion.js" defer></script>
-  <meta name="description" content="Kontakt zu Kesslershots: Hochzeitsfotografie in St. Gallen, Rheintal, Appenzell & Ostschweiz. Strenglenstrasse 3, 9424 Rheineck. Jetzt Termin anfragen!" />
-  <link rel="icon" type="image/png" href="/Logo.jpg" sizes="32x32">
   <style>
     body{font-family:'Dosis',sans-serif}
     .card{box-shadow:0 10px 25px rgba(0,0,0,.08)}
@@ -39,7 +51,7 @@
   <!-- Topbar / Logo + Burger -->
   <nav class="flex justify-between items-center px-6 py-3 bg-gray-800 shadow-md">
     <div class="flex items-center space-x-4">
-      <a href="index.html" class="inline-flex items-center"><picture><source type="image/avif" srcset="/assets/img/logo-neu-96.avif 96w, /assets/img/logo-neu-192.avif 192w, /assets/img/logo-neu-288.avif 288w" sizes="80px"><source type="image/webp" srcset="/assets/img/logo-neu-96.webp 96w, /assets/img/logo-neu-192.webp 192w, /assets/img/logo-neu-288.webp 288w" sizes="80px"><img src="/assets/img/logo-neu-192.png" alt="Kesslershots Logo" class="h-20 w-auto" width="1024" height="1024" decoding="async"></picture></a>
+      <a href="/" class="inline-flex items-center"><picture><source type="image/avif" srcset="/assets/img/logo-neu-96.avif 96w, /assets/img/logo-neu-192.avif 192w, /assets/img/logo-neu-288.avif 288w" sizes="80px"><source type="image/webp" srcset="/assets/img/logo-neu-96.webp 96w, /assets/img/logo-neu-192.webp 192w, /assets/img/logo-neu-288.webp 288w" sizes="80px"><img src="/assets/img/logo-neu-192.png" alt="Kesslershots Logo" class="h-20 w-auto" width="1024" height="1024" decoding="async"></picture></a>
     </div>
     <div class="fixed top-4 right-4 z-50">
       <button onclick="toggleMenu()" class="text-white bg-gray-800 px-5 py-3 text-2xl rounded-lg shadow-lg hover:bg-gray-700 transition-all">☰</button>
@@ -48,19 +60,26 @@
 
   <!-- Offcanvas Menü -->
   <div id="sideMenu" class="fixed top-0 right-0 h-full w-64 bg-gray-900 text-white transform translate-x-full transition-transform duration-300 z-40 shadow-lg">
-    <div class="p-6 flex flex-col space-y-5 text-lg">
-      <button onclick="toggleMenu()" class="text-right text-gray-400 hover:text-white self-end text-2xl">&times;</button>
-      <a href="index.html" class="hover:text-gray-300">Home</a>
-      <a href="index.html#testimonials" class="hover:text-gray-300">Referenzen</a>
-      <a href="index.html#preise" class="hover:text-gray-300">Preise</a>
-      <a href="offerte.html" class="hover:text-gray-300">Offerte zusammenstellen</a>
-      <a href="index.html#about" class="hover:text-gray-300">Ueber uns</a>
-      <a href="index.html#portfolio" class="hover:text-gray-300">Portfolio</a>
-      <a href="kontakt.html" class="hover:text-gray-300">Kontakt</a>
-    </div>
+    <nav class="p-6 flex flex-col space-y-5 text-lg" aria-label="Hauptmenü">
+      <button onclick="toggleMenu()" class="text-right text-gray-400 hover:text-white self-end text-2xl" aria-label="Menü schliessen">&times;</button>
+      <a href="/" onclick="toggleMenu()" class="hover:text-gray-300">Home</a>
+      <a href="/#testimonials" onclick="toggleMenu()" class="hover:text-gray-300">Referenzen</a>
+      <a href="/#preise" onclick="toggleMenu()" class="hover:text-gray-300">Preise</a>
+      <a href="/offerte.html" onclick="toggleMenu()" class="hover:text-gray-300">Offerte zusammenstellen</a>
+      <a href="/#leistungen" onclick="toggleMenu()" class="hover:text-gray-300">Leistungen</a>
+      <a href="/#about" onclick="toggleMenu()" class="hover:text-gray-300">Über uns</a>
+      <a href="/#portfolio" onclick="toggleMenu()" class="hover:text-gray-300">Portfolio</a>
+      <a href="/blog/" onclick="toggleMenu()" class="hover:text-gray-300">Blog</a>
+      <a href="/kontakt.html" onclick="toggleMenu()" class="hover:text-gray-300">Kontakt</a>
+    </nav>
   </div>
 
-  <!-- Kontakt + Maps Zweispalter -->
+  <header class="max-w-7xl mx-auto px-4 md:px-6 pt-12">
+    <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Kontakt</h1>
+    <p class="mt-3 text-lg text-gray-600 max-w-3xl">Ihr plant eure Hochzeit in St. Gallen, im Rheintal, in Appenzell oder am Bodensee? Erzählt uns von eurem Tag – wir melden uns meist innert 24 Stunden.</p>
+  </header>
+
+  <!-- Kontakt + Formular -->
   <section class="max-w-7xl mx-auto px-4 md:px-6 py-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
     <!-- Linke Spalte: Info -->
     <aside class="card bg-white rounded-2xl p-6">
@@ -68,14 +87,25 @@
       <ul class="space-y-2 text-gray-700">
         <li><strong>Telefon:</strong> <a href="tel:+41797511754" class="text-blue-600">+41 79 751 17 54</a></li>
         <li><strong>E-Mail:</strong> <a href="mailto:info@kesslershots.ch" class="text-blue-600">info@kesslershots.ch</a></li>
-        <li><strong>Website:</strong> <a href="https://kesslershots.ch" class="text-blue-600" target="_blank" rel="noopener">kesslershots.ch</a></li>
+        <li><strong>Adresse:</strong> Jérôme Kessler, Am See 2, 9423 Altenrhein</li>
         <li><strong>Region:</strong> St. Gallen · Rheintal · Appenzell · Bodensee</li>
         <li><strong>Öffnungszeiten:</strong> Termine nach Vereinbarung</li>
         <li class="pt-2 flex gap-3">
-          <a href="https://wa.me/41797511754" target="_blank" class="inline-flex items-center bg-green-600 text-white px-3 py-1.5 rounded-full text-sm">WhatsApp</a>
+          <a href="https://wa.me/41797511754" target="_blank" rel="noopener" class="inline-flex items-center bg-green-600 text-white px-3 py-1.5 rounded-full text-sm">WhatsApp</a>
           <a href="mailto:info@kesslershots.ch" class="inline-flex items-center bg-gray-800 text-white px-3 py-1.5 rounded-full text-sm">E-Mail</a>
         </li>
       </ul>
+
+      <!-- Karte: lädt erst nach einem Klick, vorher geht nichts an Google. -->
+      <div id="map" class="map-box mt-6 rounded-xl overflow-hidden">
+        <div class="map-placeholder">
+          <p class="map-pin" aria-hidden="true">📍</p>
+          <p class="font-semibold text-gray-900">Kesslershots · Am See 2, 9423 Altenrhein</p>
+          <button type="button" id="map-load" class="mt-3 inline-block bg-gray-800 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-gray-700 transition">Karte anzeigen</button>
+          <p class="mt-3 text-xs text-gray-600 max-w-xs mx-auto">Die Karte stammt von Google Maps. Erst wenn ihr sie anzeigt, werden Daten an Google übermittelt. Mehr in der <a href="/Datenschutzerklärung.html#karte" class="underline">Datenschutzerklärung</a>.</p>
+        </div>
+      </div>
+      <p class="mt-2 text-sm"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kesslershots&amp;query_place_id=ChIJbbs1qlhKmoURHuFj1uYiH5k" target="_blank" rel="noopener" class="text-blue-600 hover:underline">Unser Profil in Google Maps öffnen →</a></p>
     </aside>
 
     <!-- Rechte Spalte: Kontaktformular -->
@@ -115,6 +145,16 @@
         <div>
           <label class="label req" for="phone">Telefon</label>
           <input id="phone" name="phone" type="tel" required maxlength="100" autocomplete="tel" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-gray-800" placeholder="+41 79 123 45 67" />
+        </div>
+
+        <!-- Datum / Ort (optional) -->
+        <div>
+          <label class="label" for="wedding_date">Hochzeitsdatum (optional)</label>
+          <input id="wedding_date" name="wedding_date" type="date" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-gray-800">
+        </div>
+        <div>
+          <label class="label" for="location">Ort oder Location (optional)</label>
+          <input id="location" name="location" type="text" maxlength="300" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-gray-800" placeholder="z. B. Schloss Wartegg">
         </div>
 
         <!-- Titel / Paket -->
@@ -157,7 +197,7 @@
         <!-- Datenschutz -->
         <div class="md:col-span-2 flex items-start gap-3 text-sm text-gray-600">
           <input id="privacy" name="privacy" type="checkbox" required class="mt-1">
-          <label for="privacy">Ich bin einverstanden, dass meine Angaben zur Kontaktaufnahme gespeichert und verarbeitet werden.</label>
+          <label for="privacy">Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage gespeichert und bearbeitet werden. Details in der <a href="/Datenschutzerklärung.html" class="underline">Datenschutzerklärung</a>.</label>
         </div>
 
         <!-- Submit -->
@@ -172,32 +212,48 @@
   <footer class="bg-gray-800 text-white py-12 px-6">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
       <div class="space-y-4">
-        <picture><source type="image/avif" srcset="/assets/img/logo-neu-96.avif 96w, /assets/img/logo-neu-192.avif 192w, /assets/img/logo-neu-288.avif 288w" sizes="64px"><source type="image/webp" srcset="/assets/img/logo-neu-96.webp 96w, /assets/img/logo-neu-192.webp 192w, /assets/img/logo-neu-288.webp 288w" sizes="64px"><img src="/assets/img/logo-neu-192.png" alt="Kesslershots Logo" class="h-16 w-auto" width="1024" height="1024" decoding="async" loading="lazy"></picture>
+        <a href="/" aria-label="Startseite"><picture><source type="image/avif" srcset="/assets/img/logo-neu-96.avif 96w, /assets/img/logo-neu-192.avif 192w, /assets/img/logo-neu-288.avif 288w" sizes="64px"><source type="image/webp" srcset="/assets/img/logo-neu-96.webp 96w, /assets/img/logo-neu-192.webp 192w, /assets/img/logo-neu-288.webp 288w" sizes="64px"><img src="/assets/img/logo-neu-192.png" alt="Kesslershots Logo" class="h-16 w-auto" width="1024" height="1024" decoding="async" loading="lazy"></picture></a>
         <p class="text-sm text-gray-400">Eure Erinnerungen. Stilvoll verewigt.</p>
+        <p class="text-sm text-gray-400">Hochzeitsfotografie für St. Gallen, das Rheintal, Appenzell, den Thurgau und den Bodensee.</p>
       </div>
       <div>
-        <h3 class="text-lg font-semibold mb-4">Navigation</h3>
+        <h2 class="text-lg font-semibold mb-4">Navigation</h2>
         <ul class="space-y-2 text-gray-300 text-sm">
-          <li><a href="index.html" class="hover:text-white">Home</a></li>
-          <li><a href="index.html#testimonials" class="hover:text-white">Referenzen</a></li>
-          <li><a href="index.html#preise" class="hover:text-white">Preise</a></li>
-          <li><a href="offerte.html" class="hover:text-white">Offerte zusammenstellen</a></li>
-          <li><a href="index.html#about" class="hover:text-white">Ueber uns</a></li>
-          <li><a href="index.html#portfolio" class="hover:text-white">Portfolio</a></li>
-          <li><a href="kontakt.html" class="hover:text-white">Kontakt</a></li>
+          <li><a href="/" class="hover:text-white">Home</a></li>
+          <li><a href="/#testimonials" class="hover:text-white">Referenzen</a></li>
+          <li><a href="/#preise" class="hover:text-white">Preise</a></li>
+          <li><a href="/offerte.html" class="hover:text-white">Offerte zusammenstellen</a></li>
+          <li><a href="/#leistungen" class="hover:text-white">Leistungen</a></li>
+          <li><a href="/#about" class="hover:text-white">Über uns</a></li>
+          <li><a href="/#portfolio" class="hover:text-white">Portfolio</a></li>
+          <li><a href="/blog/" class="hover:text-white">Blog</a></li>
+          <li><a href="/kontakt.html" class="hover:text-white">Kontakt</a></li>
         </ul>
       </div>
       <div>
-        <h3 class="text-lg font-semibold mb-4">Kontakt</h3>
-        <ul class="space-y-2 text-gray-300 text-sm">
-          <li><a href="mailto:info@kesslershots.ch" class="hover:text-white">E-Mail schreiben</a></li>
-          <li><a href="https://wa.me/41797511754" target="_blank" class="hover:text-white">WhatsApp</a></li>
-          <li><a href="https://instagram.com/kesslershots" target="_blank" class="hover:text-white">Instagram</a></li>
-          <li><a href="https://facebook.com/kesslershots" target="_blank" class="hover:text-white">Facebook</a></li>
-        </ul>
+        <h2 class="text-lg font-semibold mb-4">Kontakt</h2>
+        <address class="not-italic space-y-2 text-gray-300 text-sm">
+          <p>Kesslershots · Jérôme Kessler<br>Am See 2, 9423 Altenrhein</p>
+          <p><a href="tel:+41797511754" class="hover:text-white">+41 79 751 17 54</a></p>
+          <p><a href="mailto:info@kesslershots.ch" class="hover:text-white">info@kesslershots.ch</a></p>
+          <p><a href="https://wa.me/41797511754" target="_blank" rel="noopener" rel="noopener" class="hover:text-white">WhatsApp</a> · <a href="https://www.instagram.com/kesslershots_wedding/" target="_blank" rel="noopener" class="hover:text-white">Instagram</a> · <a href="https://www.facebook.com/kesslershots" target="_blank" rel="noopener" class="hover:text-white">Facebook</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Kesslershots&amp;query_place_id=ChIJbbs1qlhKmoURHuFj1uYiH5k" target="_blank" rel="noopener" class="hover:text-white">Google</a></p>
+        </address>
       </div>
     </div>
-    <div class="text-center text-gray-500 text-sm mt-10">&copy; 2026 Kesslershots. Alle Rechte vorbehalten.</div>
+    <div class="text-center text-gray-400 text-sm mt-10">
+      &copy; 2026 Kesslershots · <a href="/impressum.html" class="hover:text-white">Impressum</a> · <a href="/Datenschutzerklärung.html" class="hover:text-white">Datenschutz</a>
+    </div>
   </footer>
+  <script>
+    document.getElementById('map-load').addEventListener('click', function () {
+      const frame = document.createElement('iframe');
+      // Shows the Kesslershots business profile (Google place CID).
+      frame.src = 'https://www.google.com/maps?cid=11033575986915696926&output=embed';
+      frame.title = 'Kesslershots in Google Maps, Am See 2, 9423 Altenrhein';
+      frame.loading = 'lazy';
+      frame.referrerPolicy = 'no-referrer-when-downgrade';
+      document.getElementById('map').replaceChildren(frame);
+    });
+  </script>
 </body>
 </html>

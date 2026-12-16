@@ -19,6 +19,7 @@ Then open <http://localhost:7979>.
 | `./dev serve [--port N]` | Serves `site/` and the contact form, like production |
 | `./dev images` | Creates image sizes for new images in `site/` and uses them in the pages (needs Pillow) |
 | `./dev links` | Lists links and images in `site/` that lead nowhere |
+| `./dev css` | Rebuilds `site/assets/tailwind.css` with only the Tailwind classes the pages use |
 | `./dev compare` | Lists files in `site/` that differ from the old live site |
 | `./dev mirror` | Replaces `site/` with the old live site, discarding every change |
 | `./dev plugin-check` | Formats the Nix files and runs the Neo plugin checks (needs Nix) |
@@ -50,9 +51,26 @@ To test Telegram locally, set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` before
 
 ## Blog
 
-The blog is offline. Its pages and images are in `offline/blog/`, and its links in the remaining pages are wrapped in `<template data-offline="blog">`, which browsers do not display.
+Posts are in `site/blog/<slug>/index.html`, the overview in `site/blog/index.html`. The home page shows the three newest posts in its `#blog` section.
 
-To bring it back, copy `offline/blog/*` into `site/` and remove those `<template>` wrappers.
+For a new post:
+
+1. Copy a post folder, rename it (lowercase, hyphens, no spaces) and change the text, the date (`<time>`, `article:published_time` and the JSON-LD), the title, the description and the canonical URL.
+2. Use only your own photos, and only of couples who agreed. Run `./dev images`.
+3. Add a card to `site/blog/index.html` and, if it is among the three newest, to the home page.
+4. Add the URL to `site/sitemap.xml`, then run `./dev css` and `./dev links`.
+
+## Old addresses
+
+`server/redirects.json` maps addresses of the previous site (`/blog.html`, `/Blog/5 Fehler/`, …) to the new pages. nginx on the server and `./dev serve` both read it and answer with a permanent redirect (301), so Google moves its index over. Unknown addresses get `site/404.html`.
+
+## SEO
+
+Every page has a canonical URL, Open Graph tags for link previews (`site/assets/img/og-*.jpg`, 1200×630) and a meta description. The home page carries JSON-LD for the business (`ProfessionalService`) and the FAQ, posts carry `BlogPosting` and breadcrumbs. `site/robots.txt` points to `site/sitemap.xml`; update the sitemap when you add or remove a page.
+
+## Legal pages
+
+`site/impressum.html` and `site/Datenschutzerklärung.html` are linked only from the footer. The privacy policy describes what the site really does (server logs, contact form with Telegram, no cookies, no tracking). If that changes, for example with analytics, a newsletter or embedded maps, update it first.
 
 ## Add it to Neo
 
@@ -85,7 +103,7 @@ Plugin code is in `modules/`. See [AGENTS.md](AGENTS.md).
 
 | Files | Source | License |
 |-------|--------|---------|
-| `site/assets/vendor/tailwind-2.2.19.min.css` | [Tailwind CSS](https://tailwindcss.com) | MIT |
+| `vendor/tailwind-2.2.19.min.css`, reduced to `site/assets/tailwind.css` | [Tailwind CSS](https://tailwindcss.com) | MIT |
 | `site/assets/fonts/` | [Dosis](https://github.com/googlefonts/dosis-vf) | SIL OFL 1.1 (`OFL.txt`) |
 | `site/assets/icons/` | [Font Awesome Free](https://fontawesome.com) | CC BY 4.0 |
 | `site/assets/plz.json` | [GeoNames](https://www.geonames.org) postal codes (CH, LI), reduced | CC BY 4.0 |
