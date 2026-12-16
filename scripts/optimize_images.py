@@ -32,6 +32,7 @@ TAG = re.compile(rf"<!--.*?-->|<picture>.*?</picture>|{IMG}", re.S)
 def sizes_for(tag):
     """How wide an image is on screen, from its classes. Must follow the layout."""
     rules = [
+        (r"\bhero-img\b", "100vw"),
         (r"\bblog-hero\b", "(min-width: 1024px) 896px, 100vw"),
         (r"\bblog-figure\b", "(min-width: 768px) 720px, 100vw"),
         (r"\bblog-card\b", "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"),
@@ -177,7 +178,7 @@ def picture(page, tag, library):
     new_src = info["fallback"] or "/" + file.relative_to(ROOT).as_posix()
     width, height = info["size"]
     # The first big image of a page loads at once: the home page photo, a post's title image.
-    hero = ("Brautpaar-See-Herbst" in tag and "max-h-[420px]" in tag) or "blog-hero" in tag
+    hero = ("Brautpaar-See-Herbst" in tag and "max-h-[420px]" in tag and "lazy" not in tag) or "blog-hero" in tag or "hero-img" in tag
     eager = re.search(r"\bh-(24|20)\b", tag) or hero
     attrs = f'width="{width}" height="{height}" decoding="async"'
     attrs += ' fetchpriority="high"' if hero else ""
