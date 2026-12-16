@@ -2,3 +2,7 @@ result
 __pycache__/
 .data/
 .env
+
+# Local previews: never publish (the Nix build only takes tracked files)
+site/vorschau/
+site/assets/img/vorschau/
