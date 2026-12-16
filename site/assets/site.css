@@ -278,7 +278,7 @@ html { scroll-behavior: smooth; }
 .ig-glare { position: absolute; inset: 0; z-index: 6; pointer-events: none; border-radius: 44px; background: linear-gradient(115deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 38%); }
 /* Der Feed: höher als der Bildschirm, wird von instagram.js langsam nach oben geschoben */
 .ig-avatar { display: inline-block; width: 72px; height: 72px; border-radius: 9999px; padding: 3px; background: linear-gradient(45deg, #f59e0b, #ec4899, #8b5cf6); }
-.ig-avatar img { width: 100%; height: 100%; border-radius: 9999px; border: 3px solid #fff; background: #fff; object-fit: contain; }
+.ig-avatar img { width: 100%; height: 100%; border-radius: 9999px; border: 3px solid #fff; background: #1f2937; object-fit: cover; }
 .ig-button { background: linear-gradient(45deg, #f59e0b, #ec4899, #8b5cf6); }
 .ig-hint { margin-top: 14px; text-align: center; font-size: 0.8rem; color: #6b7280; }
 /* Weiches Schweben des Geräts */
@@ -324,7 +324,7 @@ html { scroll-behavior: smooth; }
 .igf-tile picture, .igf-img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.5s ease; }
 .igf-tile:hover .igf-img { scale: 1.06; }
 .igf-nav { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; justify-content: space-around; align-items: center; padding: 8px 10px 22px; font-size: 19px; background: rgba(255, 255, 255, 0.96); border-top: 1px solid #efefef; }
-.igf-nav-me { width: 22px; height: 22px; border-radius: 9999px; background: url(/assets/img/logo-neu-192.png) center / cover; box-shadow: 0 0 0 1.5px #111; }
+.igf-nav-me { width: 22px; height: 22px; border-radius: 9999px; background: #1f2937 url(/assets/img/avatar-kesslershots-96.png) center / cover; box-shadow: 0 0 0 1.5px #111; }
 
 /* Text of blog posts and legal pages. Tailwind 2 has no typography styles. */
 .prose-ks { line-height: 1.75; color: #374151; }
