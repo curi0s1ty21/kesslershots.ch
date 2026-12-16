@@ -360,3 +360,8 @@ html { scroll-behavior: smooth; }
 .hero-scroll { transform: translateX(-50%); animation: hero-bounce 2s ease-in-out infinite; }
 @keyframes hero-bounce { 0%, 100% { translate: 0 0; } 50% { translate: 0 6px; } }
 @media (prefers-reduced-motion: reduce) { .hero-scroll { animation: none; } }
+
+/* Landing-page preview: photo strip */
+.lp-photo { aspect-ratio: 3 / 4; }
+/* Warm beige section background (Tailwind 2 has no bg-[#...]). */
+.bg-cream { background-color: #fdfaf6; }
