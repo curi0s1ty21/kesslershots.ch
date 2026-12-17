@@ -15,7 +15,6 @@
   "/blog/hochzeitslocations-ostschweiz/index.html": "/blog/",
   "/blog/fehler-bei-hochzeitsfotos/index.html": "/blog/zeitplan-hochzeitstag/",
   "/blog/golden-hour-hochzeit/index.html": "/blog/zeitplan-hochzeitstag/",
-  "/blog/index.html": "/blog/",
   "/blog-hochzeitslocations.html": "/blog/",
   "/hochzeit.html": "/",
   "/commercial.html": "/",
@@ -23,6 +22,5 @@
   "/favicon.png": "/assets/img/icon-192.png",
   "/blog/fehler-bei-hochzeitsfotos/": "/blog/zeitplan-hochzeitstag/",
   "/blog/golden-hour-hochzeit/": "/blog/zeitplan-hochzeitstag/",
-  "/blog/hochzeitslocations-ostschweiz/": "/blog/",
-  "/blog/zeitplan-hochzeitstag/index.html": "/blog/zeitplan-hochzeitstag/"
+  "/blog/hochzeitslocations-ostschweiz/": "/blog/"
 }
