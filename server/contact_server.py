@@ -39,6 +39,7 @@ FIELDS = {
     "subject": ("Titel", 300, False),
     "package": ("Paket", 100, True),
     "intent": ("Anliegen", 100, True),
+    "source": ("Gefunden über", 100, False),
     "message": ("Nachricht", 10000, True),
 }
 EMAIL = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
