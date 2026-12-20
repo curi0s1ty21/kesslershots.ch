@@ -130,6 +130,114 @@
       });
     });
   </script>
+  <style>
+    /* Startseite: Hero mit Diashow, Über uns, Portfolio */
+    .v-hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; background: #111827; display: flex; align-items: flex-end; }
+    .v-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease-in-out; display: none; }
+    .v-slide.is-ready { display: block; }
+    .v-slide.is-active { opacity: 1; }
+    .v-slide picture { display: block; width: 100%; height: 100%; }
+    .v-slide img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); transform: scale(1); }
+    .v-slide.is-active img { animation: v-kenburns 9s ease-out forwards; }
+    .v-slide.is-active.v-zoom-out img { animation-name: v-kenburns-out; }
+    @keyframes v-kenburns { from { transform: scale(1); } to { transform: scale(1.09); } }
+    @keyframes v-kenburns-out { from { transform: scale(1.09); } to { transform: scale(1); } }
+    .v-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(17,24,39,.85) 0%, rgba(17,24,39,.35) 45%, rgba(17,24,39,.1) 75%, rgba(17,24,39,.45) 100%); }
+    /* The menu bar lies over the photo on this page */
+    .v-nav-over { position: absolute; top: 0; left: 0; right: 0; z-index: 20; background: transparent !important; box-shadow: none !important; }
+    .v-hero-text { position: relative; z-index: 2; width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 1.5rem 5.5rem; color: #fff; }
+    .v-hero-text h1 { font-size: 3.5rem; line-height: 1.1; font-weight: 800; max-width: 44rem; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+    @media (min-width: 1280px) { .v-hero-text h1 { font-size: 4.25rem; } }
+    .v-kicker { display: block; font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #e5e7eb; margin-bottom: .75rem; }
+    .v-lead { margin-top: 1rem; font-size: 1.15rem; line-height: 1.6; color: #f3f4f6; max-width: 36rem; }
+    .v-badge { display: inline-block; margin-top: 1.25rem; padding: .35rem .9rem; border-radius: 9999px; background: rgba(255,255,255,.15); backdrop-filter: blur(4px); font-size: .9rem; font-weight: 600; }
+    .v-ctas { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+    .v-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .8rem 1.6rem; border-radius: 9999px; font-weight: 600; transition: transform .3s, background-color .3s; }
+    .v-btn:hover { transform: scale(1.05); }
+    .v-btn-light { background: #fff; color: #111827; }
+    .v-btn-ghost { border: 1px solid rgba(255,255,255,.7); color: #fff; }
+    .v-btn-ghost:hover { background: rgba(255,255,255,.12); }
+    .v-dots { position: absolute; z-index: 3; right: 1.5rem; bottom: 1.5rem; display: flex; gap: .25rem; }
+    /* 24px tap targets around small visible dots */
+    .v-dots button { width: 1.5rem; height: 1.5rem; display: flex; align-items: center; justify-content: center; }
+    .v-dots button::after { content: ""; width: .6rem; height: .6rem; border-radius: 9999px; background: rgba(255,255,255,.45); transition: background-color .3s, width .3s; }
+    .v-dots button[aria-current="true"]::after { background: #fff; width: 1.6rem; }
+    .v-scroll { position: absolute; z-index: 3; left: 50%; bottom: 1.25rem; transform: translateX(-50%); color: #fff; opacity: .8; animation: hero-bounce 2s ease-in-out infinite; }
+    @keyframes hero-bounce { 0%, 100% { translate: 0 0; } 50% { translate: 0 6px; } }
+    /* Phones: other crop, smaller type, text clear of the round contact buttons at the bottom left */
+    @media (max-width: 767px) {
+      .v-slide img { object-position: var(--mpos); }
+      .v-hero-text { padding: 7.5rem 1.25rem 12.5rem; }
+      .v-hero-text h1 { font-size: 2.1rem; }
+      .v-lead { font-size: 1rem; }
+      .v-badge { font-size: .8rem; }
+      .v-ctas { display: grid; grid-template-columns: 1fr 1fr; }
+      .v-btn { padding: .8rem 1rem; }
+      .v-dots { left: 50%; right: auto; transform: translateX(-50%); bottom: 10.5rem; }
+      .v-scroll { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .v-slide, .v-slide.is-active img, .v-scroll { animation: none !important; transition: none; }
+    }
+    /* Variante B: Abstand zwischen Logo und Text im Hero */
+    .v-hero { padding-top: 9.5rem; }
+    .v-hero-text h1 { font-size: 3.25rem; line-height: 1.08; letter-spacing: -.01em; }
+    @media (min-width: 1280px) { .v-hero-text h1 { font-size: 3.9rem; } }
+    .v-accent { font-style: normal; color: #f3e6d3; }
+    .v-kicker { margin-bottom: 1rem; }
+    /* Variante B: Über uns. Zwei gleich grosse Porträts aus derselben Herbst-Serie, versetzt und leicht überlappend */
+    .v-duo { position: relative; max-width: 30rem; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(12, 1fr); }
+    .v-duo::before { content: ""; position: absolute; left: 18%; right: 8%; top: 12%; bottom: 14%; background: #ece2d3; border-radius: 2rem; }
+    .v-duo figure { position: relative; margin: 0; grid-row: 1; align-self: start; border: 6px solid #fff; border-radius: 1.4rem; background: #fff; box-shadow: 0 25px 50px -20px rgba(17,24,39,.45); transition: transform .5s; }
+    .v-duo-a { grid-column: 1 / 8; transform: rotate(-2deg); z-index: 1; }
+    .v-duo-b { grid-column: 6 / 13; margin-top: 32%; transform: rotate(2deg); z-index: 2; }
+    .v-duo figure:hover { transform: rotate(0) scale(1.02); z-index: 3; }
+    .v-duo .v-photo { overflow: hidden; border-radius: 1rem; aspect-ratio: 2 / 3; }
+    .v-duo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+    .v-name { position: absolute; left: .75rem; bottom: .75rem; z-index: 1; padding: .3rem .85rem; border-radius: 9999px; background: rgba(255,255,255,.92); color: #111827; font-weight: 700; font-size: .95rem; letter-spacing: .03em; }
+    .v-duo-note { grid-column: 1 / 13; grid-row: 2; margin-top: 1.25rem; text-align: center; font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #6b7280; }
+    @media (prefers-reduced-motion: reduce) { .v-duo figure { transition: none; } }
+
+    /* Portfolio: durchmischte Collage (Masonry). Kein Bild wird beschnitten. */
+    .pf-masonry { columns: 4; column-gap: 1rem; }
+    .pf-masonry figure { position: relative; break-inside: avoid; margin: 0 0 1rem; overflow: hidden; border-radius: 1rem; background: #e7dccb; box-shadow: 0 14px 30px -18px rgba(17,24,39,.55); cursor: zoom-in; }
+    .pf-masonry figure:nth-child(4n+2) { border-radius: 1rem 2.5rem 1rem 1rem; }
+    .pf-masonry figure:nth-child(5n+4) { border-radius: 1rem 1rem 2.5rem 1rem; }
+    .pf-masonry picture { display: block; }
+    /* Zoom and dark gradient on hover come from .mx-zoomable in site.css. */
+    .pf-masonry img { display: block; width: 100%; height: auto; }
+    .pf-masonry figure { transition: opacity .4s; }
+    .pf-masonry figcaption { position: absolute; left: .9rem; bottom: .8rem; z-index: 2; color: #fff; font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 1px 6px rgba(0,0,0,.4); opacity: 0; translate: 0 .5rem; transition: opacity .4s, translate .4s; pointer-events: none; }
+    @media (hover: hover) {
+      .pf-masonry:hover figure { opacity: .78; }
+      .pf-masonry figure:hover { opacity: 1; }
+      .pf-masonry figure:hover figcaption, .pf-masonry figure:focus-visible figcaption { opacity: 1; translate: 0 0; }
+    }
+    .pf-toggle-wrap { display: none; }
+    .story-end { margin-top: 2.5rem; text-align: center; }
+    .story-end p { font-size: 1.35rem; font-weight: 600; color: #1f2937; }
+    .story-end-ctas { margin-top: 1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+    .story-btn-dark { background: #1f2937; color: #fff; }
+    .story-btn-light { background: #fff; color: #111827; border: 1px solid #e5e7eb; }
+    @media (max-width: 1023px) { .pf-masonry { columns: 3; } }
+    @media (max-width: 767px) {
+      .pf-masonry { columns: 2; column-gap: .6rem; }
+      .pf-masonry figure { margin-bottom: .6rem; border-radius: .8rem !important; }
+      .pf-masonry:not(.is-open) .pf-more { display: none; }
+      .pf-toggle-wrap { display: block; margin-top: 1.25rem; text-align: center; }
+      .pf-toggle { padding: .75rem 1.5rem; border-radius: 9999px; border: 1px solid #d6c7b0; background: #fff; font-weight: 600; color: #1f2937; }
+    }
+    @media (prefers-reduced-motion: reduce) { .pf-masonry figure, .pf-masonry figcaption { transition: none; } }
+    @media (max-width: 767px) {
+      /* Smaller logo on phones, so the hero text has room below it */
+      .v-nav-over picture img { height: 4.5rem; }
+      .v-hero { padding-top: 7.5rem; }
+      .v-hero-text { padding-top: 0; }
+      .v-hero-text h1 { font-size: 2.2rem; }
+      .v-kicker { font-size: .7rem; letter-spacing: .1em; }
+      .v-name { font-size: .85rem; }
+    }
+  </style>
 </head>
 
 <body class="bg-white text-gray-800">
@@ -152,7 +260,7 @@
   </div>
 
   <!-- Navigation mit Logo -->
-  <nav class="flex justify-between items-center px-6 py-3 bg-gray-800 shadow-md">
+  <nav class="flex justify-between items-center px-6 py-3 bg-gray-800 shadow-md v-nav-over">
     <div class="flex items-center space-x-4">
       <picture><source type="image/avif" srcset="/assets/img/logo-neu-96.avif 96w, /assets/img/logo-neu-192.avif 192w, /assets/img/logo-neu-288.avif 288w" sizes="96px"><source type="image/webp" srcset="/assets/img/logo-neu-96.webp 96w, /assets/img/logo-neu-192.webp 192w, /assets/img/logo-neu-288.webp 288w" sizes="96px"><img src="/assets/img/logo-neu-192.png" alt="Kesslershots Logo" class="h-24 w-auto" width="1024" height="1024" decoding="async"></picture>
     </div>
@@ -178,30 +286,141 @@
     </nav>
   </div>
 
-<!-- Hero-Bereich kompakter -->
-<section class="py-12 px-4 md:py-16 md:px-6">
-  <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-    <div>
-      <h1 class="text-xl md:text-2xl font-extrabold mb-4 leading-snug"><span class="block text-sm md:text-base font-semibold uppercase tracking-wider text-gray-500 mb-2">Hochzeitsfotograf St. Gallen &amp; Ostschweiz</span>Euer grosser Tag. <br> EURE Hochzeit – professionell begleitet.</h1>
-      <p class="text-sm md:text-base mb-4 leading-relaxed text-gray-700">
-        Willkommen bei <strong>Kesslershots</strong> – eurem <strong>Fotografen und Hochzeitsfotografen aus St. Gallen</strong> mit Herz und Blick fürs Wesentliche. Ich begleite euch mit Leidenschaft, Kreativität und Erfahrung – egal ob in <strong>Appenzell</strong>, dem <strong>Rheintal</strong>, rund um <strong>den Bodensee</strong> oder sonst wo in der <strong>Ostschweiz</strong>. Neben Hochzeiten bin ich auch als <strong>Familienfotograf</strong> für <strong>Family Shootings</strong>, <strong>Couple Shooting</strong> (Paarshooting) und <strong>Portraits</strong> für euch da.<br><br>
-        Als erfahrener <strong>Hochzeitsfotograf</strong> halte ich eure emotionalsten Augenblicke fest – authentisch, stilvoll und unvergesslich. Ob <strong>standesamtliche Trauung</strong>, <strong>freie Zeremonie</strong> oder <strong>kirchliche Hochzeit</strong>: Ich biete eine unkomplizierte, persönliche Begleitung mit einem Gespür für Emotionen und Details.<br><br>
-        Vertraut auf <strong>moderne Hochzeitsreportagen</strong>, natürliche <strong>Paarfotos</strong> und <strong>Familienfotos</strong> – für <strong>Bilder, die bleiben</strong>.
-      </p>
-      <p class="text-sm md:text-base font-medium text-gray-800 mb-4">Bereit, euren Tag unvergesslich zu machen? <br>Dann lasst uns eure Geschichte gemeinsam erzählen.</p>
-      <!-- Call to Action: Saison 2027 -->
-      <p class="inline-block bg-gray-800 text-white text-sm md:text-base font-semibold px-4 py-2 rounded-full shadow-md mb-2">💍 Jetzt eure Hochzeit 2027 buchen!</p>
-      <p class="text-sm text-gray-700 mb-4">Die beliebtesten Termine sind schnell vergeben – sichert euch euer Datum.</p>
-      <!-- Call to Action: Preis berechnen oder direkt Kontakt aufnehmen -->
-      <div class="flex flex-wrap gap-3">
-        <a href="offerte.html" class="inline-block bg-gray-800 text-white px-5 py-2.5 text-sm font-semibold rounded-full shadow-md transition-transform transform hover:scale-105 hover:bg-gray-700 duration-300">Preis berechnen</a>
-        <a href="kontakt.html" class="inline-block bg-white text-gray-900 border border-gray-300 px-5 py-2.5 text-sm font-semibold rounded-full shadow-md transition-transform transform hover:scale-105 hover:bg-gray-50 duration-300">Kontakt aufnehmen</a>
-        <a href="https://wa.me/41797511754?text=Hallo%20J%C3%A9r%C3%B4me%2C%20ich%20interessiere%20mich%20f%C3%BCr%20ein%20Shooting." target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-green-500 text-white px-5 py-2.5 text-sm font-semibold rounded-full shadow-md transition-transform transform hover:scale-105 hover:bg-green-600 duration-300"><img src="/assets/icons/whatsapp.svg" width="16" height="16" alt=""> WhatsApp</a>
+<!-- Hero: grosse Diashow -->
+<header class="v-hero" aria-label="Kesslershots Hochzeitsfotografie">
+    <div class="v-slide is-active is-ready" data-slide style="--pos: 55% 50%; --mpos: 50% 50%"><picture><source media="(max-width: 767px) and (orientation: portrait)" type="image/avif" srcset="/assets/img/braut-hand-schulter-huegel-160.avif 160w, /assets/img/braut-hand-schulter-huegel-320.avif 320w, /assets/img/braut-hand-schulter-huegel-640.avif 640w, /assets/img/braut-hand-schulter-huegel-960.avif 960w, /assets/img/braut-hand-schulter-huegel-1280.avif 1280w, /assets/img/braut-hand-schulter-huegel-1600.avif 1600w, /assets/img/braut-hand-schulter-huegel-1920.avif 1920w, /assets/img/braut-hand-schulter-huegel-2560.avif 2560w" sizes="70vh"><source media="(max-width: 767px) and (orientation: portrait)" type="image/webp" srcset="/assets/img/braut-hand-schulter-huegel-160.webp 160w, /assets/img/braut-hand-schulter-huegel-320.webp 320w, /assets/img/braut-hand-schulter-huegel-640.webp 640w, /assets/img/braut-hand-schulter-huegel-960.webp 960w, /assets/img/braut-hand-schulter-huegel-1280.webp 1280w, /assets/img/braut-hand-schulter-huegel-1600.webp 1600w, /assets/img/braut-hand-schulter-huegel-1920.webp 1920w, /assets/img/braut-hand-schulter-huegel-2560.webp 2560w" sizes="70vh"><source type="image/avif" srcset="/assets/img/brautpaar-rennt-huegel-see-160.avif 160w, /assets/img/brautpaar-rennt-huegel-see-320.avif 320w, /assets/img/brautpaar-rennt-huegel-see-640.avif 640w, /assets/img/brautpaar-rennt-huegel-see-960.avif 960w, /assets/img/brautpaar-rennt-huegel-see-1280.avif 1280w, /assets/img/brautpaar-rennt-huegel-see-1600.avif 1600w, /assets/img/brautpaar-rennt-huegel-see-1920.avif 1920w, /assets/img/brautpaar-rennt-huegel-see-2560.avif 2560w, /assets/img/brautpaar-rennt-huegel-see-3200.avif 3200w, /assets/img/brautpaar-rennt-huegel-see-3840.avif 3840w" sizes="(max-aspect-ratio: 3/2) 120vh, 100vw"><source type="image/webp" srcset="/assets/img/brautpaar-rennt-huegel-see-160.webp 160w, /assets/img/brautpaar-rennt-huegel-see-320.webp 320w, /assets/img/brautpaar-rennt-huegel-see-640.webp 640w, /assets/img/brautpaar-rennt-huegel-see-960.webp 960w, /assets/img/brautpaar-rennt-huegel-see-1280.webp 1280w, /assets/img/brautpaar-rennt-huegel-see-1600.webp 1600w, /assets/img/brautpaar-rennt-huegel-see-1920.webp 1920w, /assets/img/brautpaar-rennt-huegel-see-2560.webp 2560w, /assets/img/brautpaar-rennt-huegel-see-3200.webp 3200w, /assets/img/brautpaar-rennt-huegel-see-3840.webp 3840w" sizes="(max-aspect-ratio: 3/2) 120vh, 100vw"><img src="/assets/img/brautpaar-rennt-huegel-see-1920.webp" alt="Brautpaar auf einem Hügel über dem See in der Ostschweiz" class="hero-img" width="3840" height="2560" decoding="async" fetchpriority="high"></picture></div>
+    <div class="v-slide v-zoom-out" data-slide style="--pos: 50% 40%; --mpos: 52% 40%"><picture><source type="image/avif" srcset="/assets/img/brautpaar-stirn-weinberg-160.avif 160w, /assets/img/brautpaar-stirn-weinberg-320.avif 320w, /assets/img/brautpaar-stirn-weinberg-640.avif 640w, /assets/img/brautpaar-stirn-weinberg-960.avif 960w, /assets/img/brautpaar-stirn-weinberg-1280.avif 1280w, /assets/img/brautpaar-stirn-weinberg-1600.avif 1600w, /assets/img/brautpaar-stirn-weinberg-1920.avif 1920w, /assets/img/brautpaar-stirn-weinberg-2560.avif 2560w, /assets/img/brautpaar-stirn-weinberg-3200.avif 3200w, /assets/img/brautpaar-stirn-weinberg-3840.avif 3840w" sizes="(max-aspect-ratio: 3/2) 120vh, 100vw"><source type="image/webp" srcset="/assets/img/brautpaar-stirn-weinberg-160.webp 160w, /assets/img/brautpaar-stirn-weinberg-320.webp 320w, /assets/img/brautpaar-stirn-weinberg-640.webp 640w, /assets/img/brautpaar-stirn-weinberg-960.webp 960w, /assets/img/brautpaar-stirn-weinberg-1280.webp 1280w, /assets/img/brautpaar-stirn-weinberg-1600.webp 1600w, /assets/img/brautpaar-stirn-weinberg-1920.webp 1920w, /assets/img/brautpaar-stirn-weinberg-2560.webp 2560w, /assets/img/brautpaar-stirn-weinberg-3200.webp 3200w, /assets/img/brautpaar-stirn-weinberg-3840.webp 3840w" sizes="(max-aspect-ratio: 3/2) 120vh, 100vw"><img src="/assets/img/brautpaar-stirn-weinberg-1920.webp" alt="Bräutigam lehnt seine Stirn an die Braut im Weinberg" class="hero-img" width="3840" height="2560" decoding="async" loading="lazy"></picture></div>
+    <div class="v-slide" data-slide style="--pos: 50% 35%; --mpos: 47% 35%"><picture><source type="image/avif" srcset="/assets/img/braeutigam-hut-kuss-stirn-160.avif 160w, /assets/img/braeutigam-hut-kuss-stirn-320.avif 320w, /assets/img/braeutigam-hut-kuss-stirn-640.avif 640w, /assets/img/braeutigam-hut-kuss-stirn-960.avif 960w, /assets/img/braeutigam-hut-kuss-stirn-1280.avif 1280w, /assets/img/braeutigam-hut-kuss-stirn-1600.avif 1600w, /assets/img/braeutigam-hut-kuss-stirn-1920.avif 1920w, /assets/img/braeutigam-hut-kuss-stirn-2560.avif 2560w, /assets/img/braeutigam-hut-kuss-stirn-3200.avif 3200w, /assets/img/braeutigam-hut-kuss-stirn-3840.avif 3840w" sizes="(max-aspect-ratio: 3/2) 120vh, 100vw"><source type="image/webp" srcset="/assets/img/braeutigam-hut-kuss-stirn-160.webp 160w, /assets/img/braeutigam-hut-kuss-stirn-320.webp 320w, /assets/img/braeutigam-hut-kuss-stirn-640.webp 640w, /assets/img/braeutigam-hut-kuss-stirn-960.webp 960w, /assets/img/braeutigam-hut-kuss-stirn-1280.webp 1280w, /assets/img/braeutigam-hut-kuss-stirn-1600.webp 1600w, /assets/img/braeutigam-hut-kuss-stirn-1920.webp 1920w, /assets/img/braeutigam-hut-kuss-stirn-2560.webp 2560w, /assets/img/braeutigam-hut-kuss-stirn-3200.webp 3200w, /assets/img/braeutigam-hut-kuss-stirn-3840.webp 3840w" sizes="(max-aspect-ratio: 3/2) 120vh, 100vw"><img src="/assets/img/braeutigam-hut-kuss-stirn-1920.webp" alt="Bräutigam mit Hut küsst die Braut auf die Stirn" class="hero-img" width="3840" height="2160" decoding="async" loading="lazy"></picture></div>
+    <div class="v-slide v-zoom-out" data-slide style="--pos: 50% 35%; --mpos: 55% 35%"><picture><source type="image/avif" srcset="/assets/img/brautpaar-lacht-trockenblumen-160.avif 160w, /assets/img/brautpaar-lacht-trockenblumen-320.avif 320w, /assets/img/brautpaar-lacht-trockenblumen-640.avif 640w, /assets/img/brautpaar-lacht-trockenblumen-960.avif 960w, /assets/img/brautpaar-lacht-trockenblumen-1280.avif 1280w, /assets/img/brautpaar-lacht-trockenblumen-1600.avif 1600w, /assets/img/brautpaar-lacht-trockenblumen-1920.avif 1920w, /assets/img/brautpaar-lacht-trockenblumen-2560.avif 2560w, /assets/img/brautpaar-lacht-trockenblumen-3200.avif 3200w, /assets/img/brautpaar-lacht-trockenblumen-3840.avif 3840w" sizes="(max-aspect-ratio: 3/2) 120vh, 100vw"><source type="image/webp" srcset="/assets/img/brautpaar-lacht-trockenblumen-160.webp 160w, /assets/img/brautpaar-lacht-trockenblumen-320.webp 320w, /assets/img/brautpaar-lacht-trockenblumen-640.webp 640w, /assets/img/brautpaar-lacht-trockenblumen-960.webp 960w, /assets/img/brautpaar-lacht-trockenblumen-1280.webp 1280w, /assets/img/brautpaar-lacht-trockenblumen-1600.webp 1600w, /assets/img/brautpaar-lacht-trockenblumen-1920.webp 1920w, /assets/img/brautpaar-lacht-trockenblumen-2560.webp 2560w, /assets/img/brautpaar-lacht-trockenblumen-3200.webp 3200w, /assets/img/brautpaar-lacht-trockenblumen-3840.webp 3840w" sizes="(max-aspect-ratio: 3/2) 120vh, 100vw"><img src="/assets/img/brautpaar-lacht-trockenblumen-1920.webp" alt="Brautpaar lacht herzlich mit Trockenblumen-Strauss" class="hero-img" width="3840" height="2560" decoding="async" loading="lazy"></picture></div>
+    <div class="v-slide" data-slide style="--pos: 50% 60%; --mpos: 50% 50%"><picture><source media="(max-width: 767px) and (orientation: portrait)" type="image/avif" srcset="/assets/img/brautpaar-rennt-huegel-see-160.avif 160w, /assets/img/brautpaar-rennt-huegel-see-320.avif 320w, /assets/img/brautpaar-rennt-huegel-see-640.avif 640w, /assets/img/brautpaar-rennt-huegel-see-960.avif 960w, /assets/img/brautpaar-rennt-huegel-see-1280.avif 1280w, /assets/img/brautpaar-rennt-huegel-see-1600.avif 1600w, /assets/img/brautpaar-rennt-huegel-see-1920.avif 1920w, /assets/img/brautpaar-rennt-huegel-see-2560.avif 2560w, /assets/img/brautpaar-rennt-huegel-see-3200.avif 3200w, /assets/img/brautpaar-rennt-huegel-see-3840.avif 3840w" sizes="70vh"><source media="(max-width: 767px) and (orientation: portrait)" type="image/webp" srcset="/assets/img/brautpaar-rennt-huegel-see-160.webp 160w, /assets/img/brautpaar-rennt-huegel-see-320.webp 320w, /assets/img/brautpaar-rennt-huegel-see-640.webp 640w, /assets/img/brautpaar-rennt-huegel-see-960.webp 960w, /assets/img/brautpaar-rennt-huegel-see-1280.webp 1280w, /assets/img/brautpaar-rennt-huegel-see-1600.webp 1600w, /assets/img/brautpaar-rennt-huegel-see-1920.webp 1920w, /assets/img/brautpaar-rennt-huegel-see-2560.webp 2560w, /assets/img/brautpaar-rennt-huegel-see-3200.webp 3200w, /assets/img/brautpaar-rennt-huegel-see-3840.webp 3840w" sizes="70vh"><source type="image/avif" srcset="/assets/img/hochzeitsauto-oldtimer-blumen-160.avif 160w, /assets/img/hochzeitsauto-oldtimer-blumen-320.avif 320w, /assets/img/hochzeitsauto-oldtimer-blumen-640.avif 640w, /assets/img/hochzeitsauto-oldtimer-blumen-960.avif 960w, /assets/img/hochzeitsauto-oldtimer-blumen-1280.avif 1280w, /assets/img/hochzeitsauto-oldtimer-blumen-1600.avif 1600w, /assets/img/hochzeitsauto-oldtimer-blumen-1920.avif 1920w, /assets/img/hochzeitsauto-oldtimer-blumen-2560.avif 2560w, /assets/img/hochzeitsauto-oldtimer-blumen-3200.avif 3200w, /assets/img/hochzeitsauto-oldtimer-blumen-3840.avif 3840w" sizes="(max-aspect-ratio: 3/2) 120vh, 100vw"><source type="image/webp" srcset="/assets/img/hochzeitsauto-oldtimer-blumen-160.webp 160w, /assets/img/hochzeitsauto-oldtimer-blumen-320.webp 320w, /assets/img/hochzeitsauto-oldtimer-blumen-640.webp 640w, /assets/img/hochzeitsauto-oldtimer-blumen-960.webp 960w, /assets/img/hochzeitsauto-oldtimer-blumen-1280.webp 1280w, /assets/img/hochzeitsauto-oldtimer-blumen-1600.webp 1600w, /assets/img/hochzeitsauto-oldtimer-blumen-1920.webp 1920w, /assets/img/hochzeitsauto-oldtimer-blumen-2560.webp 2560w, /assets/img/hochzeitsauto-oldtimer-blumen-3200.webp 3200w, /assets/img/hochzeitsauto-oldtimer-blumen-3840.webp 3840w" sizes="(max-aspect-ratio: 3/2) 120vh, 100vw"><img src="/assets/img/hochzeitsauto-oldtimer-blumen-1920.webp" alt="Hochzeitstag in der Ostschweiz, festgehalten von Kesslershots" class="hero-img" width="3840" height="2560" decoding="async" loading="lazy"></picture></div>
+    <div class="v-shade" aria-hidden="true"></div>
+    <div class="v-hero-text">
+      <h1><span class="v-kicker">Hochzeitsfotografen · St. Gallen · Rheintal · Bodensee</span>Zwei Fotografen.<br>Ein Tag.<br><em class="v-accent">Alle eure Momente.</em></h1>
+      <p class="v-lead">Wir sind Jérôme &amp; Aline und begleiten eure Hochzeit immer zu zweit: in St. Gallen, im Rheintal, im Appenzell und am Bodensee.</p>
+      <span class="v-badge">💍 Hochzeit 2027: Sichert euch jetzt euer Datum</span>
+      <div class="v-ctas">
+        <a href="/offerte.html" class="v-btn v-btn-light">Preis berechnen</a>
+        <a href="/kontakt.html" class="v-btn v-btn-ghost">Datum anfragen</a>
       </div>
-      <p class="mt-3 text-xs text-gray-500">Unverbindlicher Richtpreis in 2 Minuten – oder schreibt uns direkt.</p>
     </div>
-    <div class="animate-slide-up">
-      <picture><source type="image/avif" srcset="/assets/img/brautpaar-see-herbst-160.avif 160w, /assets/img/brautpaar-see-herbst-320.avif 320w, /assets/img/brautpaar-see-herbst-640.avif 640w, /assets/img/brautpaar-see-herbst-960.avif 960w, /assets/img/brautpaar-see-herbst-1280.avif 1280w, /assets/img/brautpaar-see-herbst-1600.avif 1600w, /assets/img/brautpaar-see-herbst-1920.avif 1920w, /assets/img/brautpaar-see-herbst-2560.avif 2560w" sizes="(min-width: 768px) 50vw, 100vw"><source type="image/webp" srcset="/assets/img/brautpaar-see-herbst-160.webp 160w, /assets/img/brautpaar-see-herbst-320.webp 320w, /assets/img/brautpaar-see-herbst-640.webp 640w, /assets/img/brautpaar-see-herbst-960.webp 960w, /assets/img/brautpaar-see-herbst-1280.webp 1280w, /assets/img/brautpaar-see-herbst-1600.webp 1600w, /assets/img/brautpaar-see-herbst-1920.webp 1920w, /assets/img/brautpaar-see-herbst-2560.webp 2560w" sizes="(min-width: 768px) 50vw, 100vw"><img src="/Brautpaar-See-Herbst.jpg" alt="Braut legt die Hand auf die Schulter des Bräutigams am See – Hochzeitsfotograf Ostschweiz" class="w-full max-h-[420px] object-cover rounded-lg shadow-md" width="2560" height="3840" decoding="async" fetchpriority="high"></picture>
+    <div class="v-dots" role="group" aria-label="Bilder"><button type="button" aria-label="Bild 1 zeigen" aria-current="true"></button><button type="button" aria-label="Bild 2 zeigen"></button><button type="button" aria-label="Bild 3 zeigen"></button><button type="button" aria-label="Bild 4 zeigen"></button><button type="button" aria-label="Bild 5 zeigen"></button></div>
+    <a href="#about" class="v-scroll" aria-label="Weiter nach unten"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
+</header>
+<script>
+  (function () {
+    var slides = document.querySelectorAll('[data-slide]');
+    var dots = document.querySelectorAll('.v-dots button');
+    var current = 0, timer = null;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Only the visible slide and the next one are loaded, which saves data on phones.
+    function prepare(n) { slides[n % slides.length].classList.add('is-ready'); }
+    function show(n) {
+      n = (n + slides.length) % slides.length;
+      prepare(n);
+      slides[current].classList.remove('is-active');
+      dots[current].removeAttribute('aria-current');
+      current = n;
+      // Reading the size makes the browser lay out the slide, so the fade-in runs.
+      void slides[current].offsetWidth;
+      slides[current].classList.add('is-active');
+      dots[current].setAttribute('aria-current', 'true');
+      prepare(current + 1);
+    }
+    function start() { if (!still) { clearInterval(timer); timer = setInterval(function () { show(current + 1); }, 6500); } }
+    dots.forEach(function (dot, i) { dot.addEventListener('click', function () { show(i); start(); }); });
+    document.addEventListener('visibilitychange', function () { document.hidden ? clearInterval(timer) : start(); });
+    window.addEventListener('load', function () { if (!still) prepare(1); });
+    start();
+  })();
+</script>
+
+<!-- Über uns: direkt nach dem Hero -->
+<section id="about" class="bg-cream py-20 px-6">
+  <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
+    <div class="lg:col-span-2 v-duo">
+      <figure class="v-duo-a">
+        <div class="v-photo"><picture><source type="image/avif" srcset="/assets/img/jerome-kamera-herbst-160.avif 160w, /assets/img/jerome-kamera-herbst-320.avif 320w, /assets/img/jerome-kamera-herbst-640.avif 640w, /assets/img/jerome-kamera-herbst-960.avif 960w, /assets/img/jerome-kamera-herbst-1280.avif 1280w, /assets/img/jerome-kamera-herbst-1600.avif 1600w, /assets/img/jerome-kamera-herbst-1920.avif 1920w, /assets/img/jerome-kamera-herbst-2560.avif 2560w" sizes="(min-width: 1024px) 280px, 58vw"><source type="image/webp" srcset="/assets/img/jerome-kamera-herbst-160.webp 160w, /assets/img/jerome-kamera-herbst-320.webp 320w, /assets/img/jerome-kamera-herbst-640.webp 640w, /assets/img/jerome-kamera-herbst-960.webp 960w, /assets/img/jerome-kamera-herbst-1280.webp 1280w, /assets/img/jerome-kamera-herbst-1600.webp 1600w, /assets/img/jerome-kamera-herbst-1920.webp 1920w, /assets/img/jerome-kamera-herbst-2560.webp 2560w" sizes="(min-width: 1024px) 280px, 58vw"><img src="/fotos/Jerome-Kamera-Herbst.jpg" alt="Jérôme von Kesslershots mit Kamera im Herbstlaub" class="team-img" width="2560" height="3840" decoding="async" loading="lazy"></picture></div>
+        <figcaption class="v-name">Jérôme</figcaption>
+      </figure>
+      <figure class="v-duo-b">
+        <div class="v-photo"><picture><source type="image/avif" srcset="/assets/img/aline-kamera-herbst-160.avif 160w, /assets/img/aline-kamera-herbst-320.avif 320w, /assets/img/aline-kamera-herbst-640.avif 640w, /assets/img/aline-kamera-herbst-960.avif 960w, /assets/img/aline-kamera-herbst-1280.avif 1280w, /assets/img/aline-kamera-herbst-1600.avif 1600w, /assets/img/aline-kamera-herbst-1920.avif 1920w, /assets/img/aline-kamera-herbst-2560.avif 2560w" sizes="(min-width: 1024px) 280px, 58vw"><source type="image/webp" srcset="/assets/img/aline-kamera-herbst-160.webp 160w, /assets/img/aline-kamera-herbst-320.webp 320w, /assets/img/aline-kamera-herbst-640.webp 640w, /assets/img/aline-kamera-herbst-960.webp 960w, /assets/img/aline-kamera-herbst-1280.webp 1280w, /assets/img/aline-kamera-herbst-1600.webp 1600w, /assets/img/aline-kamera-herbst-1920.webp 1920w, /assets/img/aline-kamera-herbst-2560.webp 2560w" sizes="(min-width: 1024px) 280px, 58vw"><img src="/fotos/Aline-Kamera-Herbst.jpg" alt="Aline von Kesslershots mit Kamera im Herbstlaub" class="team-img" width="2560" height="3840" decoding="async" loading="lazy"></picture></div>
+        <figcaption class="v-name">Aline</figcaption>
+      </figure>
+      <p class="v-duo-note">Immer zu zweit an eurem Tag</p>
+    </div>
+
+    <div class="lg:col-span-3">
+      <span class="inline-block px-3 py-1 rounded-full bg-white text-gray-700 text-sm shadow">Über uns</span>
+      <h2 class="mt-4 text-3xl md:text-4xl font-bold text-gray-900">Wir sind Jérôme &amp; Aline</h2>
+
+      <p class="mt-4 text-lg text-gray-700 leading-relaxed">
+        Wir sind ein eingespieltes Fotografen-Team aus Altenrhein am Bodensee und fotografieren eure
+        <strong>Hochzeit immer zu zweit</strong>. Während einer von uns beim Ja-Wort ganz nah bei euch ist,
+        fängt der andere die Reaktionen eurer Familie und Gäste ein. So erzählen eure Bilder den ganzen Tag,
+        aus zwei Blickwinkeln und ohne dass ein wichtiger Moment verloren geht.
+      </p>
+
+      <p class="mt-4 text-lg text-gray-700 leading-relaxed">
+        Wir mögen es <strong>natürlich</strong>. Statt steifer Posen geben wir euch Raum, ganz ihr selbst zu sein,
+        und helfen mit kleinen Anleitungen, wenn ihr sie braucht. Ob standesamtliche Trauung, freie Zeremonie
+        oder kirchliche Hochzeit: Wir begleiten euch in <strong>St. Gallen</strong>, im <strong>Rheintal</strong>,
+        im <strong>Appenzell</strong> und rund um den <strong>Bodensee</strong>. Neben Hochzeiten fotografieren wir
+        auch <strong>Paar- und Familienshootings</strong>.
+      </p>
+
+      <p class="mt-4 text-lg text-gray-700 leading-relaxed">
+        Von der ersten Nachricht bis zur fertigen Online-Galerie seid ihr bei uns in guten Händen: persönliches
+        Kennenlernen, Hilfe beim Zeitplan, Location-Check und sorgfältige Bildbearbeitung. Und wenn kein
+        <a href="#preise" class="underline font-medium">Paket</a> genau passt, finden wir gemeinsam eine Lösung.
+      </p>
+
+      <ul class="mt-6 grid sm:grid-cols-2 gap-3 text-gray-800">
+        <li class="flex items-start"><svg class="w-5 h-5 mt-1 mr-3 text-gray-900 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path d="M16.707 5.293a1 1 0 010 1.414l-7.364 7.364a1 1 0 01-1.414 0L3.293 9.435a1 1 0 011.414-1.414l3.223 3.223 6.657-6.657a1 1 0 011.414 0z"/></svg>Immer zu zweit: zwei Blickwinkel, kein verpasster Moment</li>
+        <li class="flex items-start"><svg class="w-5 h-5 mt-1 mr-3 text-gray-900 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path d="M16.707 5.293a1 1 0 010 1.414l-7.364 7.364a1 1 0 01-1.414 0L3.293 9.435a1 1 0 011.414-1.414l3.223 3.223 6.657-6.657a1 1 0 011.414 0z"/></svg>Natürliche Reportage statt steifer Posen</li>
+        <li class="flex items-start"><svg class="w-5 h-5 mt-1 mr-3 text-gray-900 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path d="M16.707 5.293a1 1 0 010 1.414l-7.364 7.364a1 1 0 01-1.414 0L3.293 9.435a1 1 0 011.414-1.414l3.223 3.223 6.657-6.657a1 1 0 011.414 0z"/></svg>St. Gallen, Rheintal, Appenzell, Thurgau &amp; Bodensee</li>
+        <li class="flex items-start"><svg class="w-5 h-5 mt-1 mr-3 text-gray-900 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path d="M16.707 5.293a1 1 0 010 1.414l-7.364 7.364a1 1 0 01-1.414 0L3.293 9.435a1 1 0 011.414-1.414l3.223 3.223 6.657-6.657a1 1 0 011.414 0z"/></svg>Persönlich vom Kennenlernen bis zur Online-Galerie</li>
+      </ul>
+
+      <blockquote class="mt-6 italic text-gray-700 border-l-4 border-gray-300 pl-4">
+        „Eure Bilder sollen sich anfühlen wie euer Tag: echt, warm und voller Leben.“
+      </blockquote>
+
+      <!-- CTA Buttons -->
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <!-- Primärer CTA: Anfrageformular -->
+        <a href="/kontakt.html"
+           class="inline-flex items-center bg-gray-800 text-white px-7 py-3 rounded-full font-semibold shadow-md hover:bg-gray-700 transform hover:scale-105 transition">
+          Jetzt Kennenlerngespräch vereinbaren
+        </a>
+        <!-- Sekundär: Zum Offertenkonfigurator -->
+        <a href="/offerte.html"
+           class="inline-flex items-center bg-white text-gray-900 px-6 py-3 rounded-full font-semibold shadow hover:shadow-md border border-gray-200 hover:bg-gray-50 transition">
+          Richtpreis berechnen
+        </a>
+      </div>
+
+      <!-- Direktkontakt / Social Icons -->
+      <div class="mt-5">
+        <p class="text-sm text-gray-600 mb-2">Oder schreib uns direkt:</p>
+        <div class="flex items-center gap-3">
+          <a href="https://wa.me/41797511754" target="_blank" rel="noopener" aria-label="WhatsApp"
+             class="bg-green-500 p-3 rounded-full shadow hover:shadow-md transition">
+            <img src="/assets/icons/whatsapp.svg" width="22" height="22" alt="WhatsApp">
+          </a>
+          <a href="tel:+41797511754" aria-label="Telefon"
+             class="bg-blue-600 p-3 rounded-full shadow hover:shadow-md transition">
+            <img src="/assets/icons/phone.svg" width="22" height="22" alt="Telefon">
+          </a>
+          <a href="mailto:info@kesslershots.ch" aria-label="E-Mail"
+             class="bg-gray-700 p-3 rounded-full shadow hover:shadow-md transition">
+            <img src="/assets/icons/mail.svg" width="22" height="22" alt="E-Mail">
+          </a>
+          <a href="https://www.instagram.com/kesslershots_wedding/" target="_blank" rel="noopener" aria-label="Instagram"
+             class="bg-pink-600 p-3 rounded-full shadow hover:shadow-md transition">
+            <img src="/assets/icons/instagram.svg" width="22" height="22" alt="Instagram">
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -352,7 +571,7 @@
 
   <div class="border-t border-gray-300 my-4"></div>
   <p class="text-3xl font-bold text-gray-800 mb-6">ab 1'400 CHF</p>
-  <a href="offerte.html#a=hochzeit&amp;p=mini" class="inline-block bg-gray-800 text-white px-6 py-3 rounded-full font-semibold hover:bg-gray-700 transition">Jetzt anfragen</a>
+  <a href="/offerte.html#a=hochzeit&amp;p=mini" class="inline-block bg-gray-800 text-white px-6 py-3 rounded-full font-semibold hover:bg-gray-700 transition">Jetzt anfragen</a>
 </div>
 
 
@@ -402,7 +621,7 @@
 
   <div class="border-t border-gray-300 my-4"></div>
   <p class="text-3xl font-bold text-gray-800 mb-6">ab 2'400 CHF</p>
-  <a href="offerte.html#a=hochzeit&amp;p=bestseller" class="inline-block bg-gray-800 text-white px-6 py-3 rounded-full font-semibold hover:bg-gray-700 transition">Jetzt anfragen</a>
+  <a href="/offerte.html#a=hochzeit&amp;p=bestseller" class="inline-block bg-gray-800 text-white px-6 py-3 rounded-full font-semibold hover:bg-gray-700 transition">Jetzt anfragen</a>
 </div>
 
       <!-- Paket 3: Rundum-Sorglos (aktualisiert) -->
@@ -450,7 +669,7 @@
 
   <div class="border-t border-gray-300 my-4"></div>
   <p class="text-3xl font-bold text-gray-800 mb-6">ab 4'800 CHF</p>
-  <a href="offerte.html#a=hochzeit&amp;p=rundum" class="inline-block bg-gray-800 text-white px-6 py-3 rounded-full font-semibold hover:bg-gray-700 transition">Jetzt anfragen</a>
+  <a href="/offerte.html#a=hochzeit&amp;p=rundum" class="inline-block bg-gray-800 text-white px-6 py-3 rounded-full font-semibold hover:bg-gray-700 transition">Jetzt anfragen</a>
 </div>
 </div>
 
@@ -484,7 +703,7 @@
       <p><strong>Nachbearbeitung &amp; Galerie:</strong> Sorgfältige Bearbeitung in meinem Look, Online-Galerie zum Teilen &amp; Download.</p>
 
       <div class="border-t border-gray-300 my-4"></div>
-      <p class="font-medium">Klingt gut? <a href="kontakt.html" class="text-blue-600 hover:underline">Lasst uns ein kostenloses Erstgespräch machen</a> – ich freue mich auf euch!</p>
+      <p class="font-medium">Klingt gut? <a href="/kontakt.html" class="text-blue-600 hover:underline">Lasst uns ein kostenloses Erstgespräch machen</a> – ich freue mich auf euch!</p>
 
       <h4 class="font-semibold text-base mt-6">Optionen / Ideen:</h4>
       <ul class="list-disc pl-5 space-y-1">
@@ -497,7 +716,7 @@
 
     <div class="border-t border-gray-300 my-4"></div>
     <p class="text-3xl font-bold text-gray-800 mb-6">ab 250 CHF</p>
-    <a href="offerte.html#a=couple&amp;p=couple" class="inline-block bg-gray-800 text-white px-6 py-3 rounded-full font-semibold hover:bg-gray-700 transition">Jetzt anfragen</a>
+    <a href="/offerte.html#a=couple&amp;p=couple" class="inline-block bg-gray-800 text-white px-6 py-3 rounded-full font-semibold hover:bg-gray-700 transition">Jetzt anfragen</a>
   </div>
 
   <!-- Paket B: Family Shooting (überarbeitet & korrigiert) -->
@@ -523,7 +742,7 @@
       <p><strong>Nachbearbeitung &amp; Galerie:</strong> Liebevolle Bearbeitung, Online-Galerie zum Teilen &amp; Download.</p>
 
       <div class="border-t border-gray-300 my-4"></div>
-      <p class="font-medium">Bereit für schöne Familienbilder? <a href="kontakt.html" class="text-blue-600 hover:underline">Lasst uns ein kostenloses Erstgespräch machen</a> – ich berate euch gern.</p>
+      <p class="font-medium">Bereit für schöne Familienbilder? <a href="/kontakt.html" class="text-blue-600 hover:underline">Lasst uns ein kostenloses Erstgespräch machen</a> – ich berate euch gern.</p>
 
       <h4 class="font-semibold text-base mt-6">Optionen / Ideen:</h4>
       <ul class="list-disc pl-5 space-y-1">
@@ -535,7 +754,7 @@
 
     <div class="border-t border-gray-300 my-4"></div>
     <p class="text-3xl font-bold text-gray-800 mb-6">ab 350 CHF</p>
-    <a href="offerte.html#a=family&amp;p=family" class="inline-block bg-gray-800 text-white px-6 py-3 rounded-full font-semibold hover:bg-gray-700 transition">Jetzt anfragen</a>
+    <a href="/offerte.html#a=family&amp;p=family" class="inline-block bg-gray-800 text-white px-6 py-3 rounded-full font-semibold hover:bg-gray-700 transition">Jetzt anfragen</a>
   </div>
 
   <!-- Paket C: Verstecktes Verlobungsshooting -->
@@ -555,7 +774,7 @@
 
     <div class="border-t border-gray-300 my-4"></div>
     <p class="text-3xl font-bold text-gray-800 mb-6">300 CHF</p>
-    <a href="offerte.html#a=verlobung&amp;p=antrag" class="inline-block bg-gray-800 text-white px-6 py-3 rounded-full font-semibold hover:bg-gray-700 transition">Jetzt anfragen</a>
+    <a href="/offerte.html#a=verlobung&amp;p=antrag" class="inline-block bg-gray-800 text-white px-6 py-3 rounded-full font-semibold hover:bg-gray-700 transition">Jetzt anfragen</a>
   </div>
 
 </div>
@@ -563,7 +782,7 @@
     <!-- Zum Offertenkonfigurator -->
     <div class="mt-12 text-center">
       <p class="text-white text-lg font-semibold mb-4">Jetzt eure Hochzeit 2027 buchen – die beliebtesten Termine sind schnell vergeben.</p>
-      <a href="offerte.html" class="inline-block bg-white text-gray-800 px-8 py-3 rounded-full font-semibold shadow-lg hover:bg-gray-100 transition">Eure Offerte selbst zusammenstellen →</a>
+      <a href="/offerte.html" class="inline-block bg-white text-gray-800 px-8 py-3 rounded-full font-semibold shadow-lg hover:bg-gray-100 transition">Eure Offerte selbst zusammenstellen →</a>
     </div>
 </div>
 </section>
@@ -622,7 +841,7 @@
           <li class="flex gap-3"><span aria-hidden="true">✔</span><span><strong>Mit Gästen teilen</strong> – ein Link, und alle sehen eure schönsten Momente</span></li>
           <li class="flex gap-3"><span aria-hidden="true">✔</span><span><strong>Prints &amp; Fotoprodukte</strong> direkt aus der Galerie bestellen</span></li>
         </ul>
-        <a href="offerte.html" class="mt-8 inline-block bg-gray-800 text-white px-7 py-3 rounded-full font-semibold shadow-md hover:bg-gray-700 transition">Richtpreis berechnen</a>
+        <a href="/offerte.html" class="mt-8 inline-block bg-gray-800 text-white px-7 py-3 rounded-full font-semibold shadow-md hover:bg-gray-700 transition">Richtpreis berechnen</a>
       </div>
 
       <div class="gal-demo" role="img" aria-label="Animierte Vorschau einer Online-Galerie mit Hochzeitsbildern">
@@ -713,104 +932,7 @@
   </div>
 </section>
 
- <!-- Über uns / Vorstellung mit organischem Blob -->
-<section id="about" class="bg-cream py-20 px-6">
-  <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
-    <div class="lg:col-span-2 about-blob-wrap">
-      <div class="about-blob">
-        <picture><source type="image/avif" srcset="/assets/img/aline2-160.avif 160w, /assets/img/aline2-320.avif 320w, /assets/img/aline2-640.avif 640w, /assets/img/aline2-960.avif 960w, /assets/img/aline2-1237.avif 1237w" sizes="(min-width: 1024px) 40vw, 100vw"><source type="image/webp" srcset="/assets/img/aline2-160.webp 160w, /assets/img/aline2-320.webp 320w, /assets/img/aline2-640.webp 640w, /assets/img/aline2-960.webp 960w, /assets/img/aline2-1237.webp 1237w" sizes="(min-width: 1024px) 40vw, 100vw"><img src="/Aline2.JPG" alt="Jérôme & Aline – euer Foto-Team aus St. Gallen" width="1237" height="1546" decoding="async" loading="lazy"></picture>
-      </div>
-    </div>
-
-    <div class="lg:col-span-3">
-      <span class="inline-block px-3 py-1 rounded-full bg-white text-gray-700 text-sm shadow">Über uns</span>
-      <h2 class="mt-4 text-3xl md:text-4xl font-bold text-gray-900">Wir sind Jérôme &amp; Aline</h2>
-
-      <p class="mt-4 text-lg text-gray-700 leading-relaxed">
-        Wir sind Jérôme und Aline – euer eingespieltes Foto-Team aus St. Gallen. Als
-        <strong>Hochzeitsfotograf in der Ostschweiz</strong> begleiten wir Paare und Familien in
-        <strong>Appenzell</strong>, dem <strong>Rheintal</strong> und rund um den <strong>Bodensee</strong>.
-        Unser Stil: <strong>natürliche Hochzeitsreportagen</strong>, zeitlose <strong>Portraits</strong> sowie
-        authentische <strong>Paarshootings</strong> und <strong>Familienfotos</strong>, die eure Geschichte echt erzählen.
-      </p>
-
-      <p class="mt-4 text-lg text-gray-700 leading-relaxed">
-        Von der ersten Anfrage bis zur fertigen Online-Galerie seid ihr bei uns in guten Händen:
-        persönliche Beratung, Timeline-Planung, Location-Check und professionelle Bildbearbeitung.
-        Mit Gespür für <strong>Licht, Timing und Details</strong> entstehen Bilder, die bleiben –
-        modern, stilvoll und mit Herz. Du hast einen <strong>speziellen Wunsch</strong> oder wirst bei den
-        <a href="#preise" class="underline font-medium">Paketen</a> nicht fündig? <strong>Wir finden immer eine individuelle Lösung.</strong>
-      </p>
-
-      <ul class="mt-6 grid sm:grid-cols-2 gap-3 text-gray-800">
-        <li class="flex items-start">
-          <svg class="w-5 h-5 mt-1 mr-3 text-gray-900" viewBox="0 0 20 20" fill="currentColor">
-            <path d="M16.707 5.293a1 1 0 010 1.414l-7.364 7.364a1 1 0 01-1.414 0L3.293 9.435a1 1 0 011.414-1.414l3.223 3.223 6.657-6.657a1 1 0 011.414 0z"/>
-          </svg>Natürliche Reportagen &amp; zeitlose Portraits
-        </li>
-        <li class="flex items-start">
-          <svg class="w-5 h-5 mt-1 mr-3 text-gray-900" viewBox="0 0 20 20" fill="currentColor">
-            <path d="M16.707 5.293a1 1 0 010 1.414l-7.364 7.364a1 1 0 01-1.414 0L3.293 9.435a1 1 0 011.414-1.414l3.223 3.223 6.657-6.657a1 1 0 011.414 0z"/>
-          </svg>Ostschweiz: St. Gallen, Rheintal, Appenzell &amp; Bodensee
-        </li>
-        <li class="flex items-start">
-          <svg class="w-5 h-5 mt-1 mr-3 text-gray-900" viewBox="0 0 20 20" fill="currentColor">
-            <path d="M16.707 5.293a1 1 0 010 1.414l-7.364 7.364a1 1 0 01-1.414 0L3.293 9.435a1 1 0 011.414-1.414l3.223 3.223 6.657-6.657a1 1 0 011.414 0z"/>
-          </svg>Unkompliziert &amp; herzlich – wir passen uns euch an
-        </li>
-        <li class="flex items-start">
-          <svg class="w-5 h-5 mt-1 mr-3 text-gray-900" viewBox="0 0 20 20" fill="currentColor">
-            <path d="M16.707 5.293a1 1 0 010 1.414l-7.364 7.364a1 1 0 01-1.414 0L3.293 9.435a1 1 0 011.414-1.414l3.223 3.223 6.657-6.657a1 1 0 011.414 0z"/>
-          </svg>Fokus auf Emotionen &amp; Details
-        </li>
-      </ul>
-
-      <blockquote class="mt-6 italic text-gray-700 border-l-4 border-gray-300 pl-4">
-        „Unsere Bilder sollen sich wie euer Tag anfühlen – echt, warm und voller Leben.“
-      </blockquote>
-
-      <!-- CTA Buttons -->
-      <div class="mt-8 flex flex-wrap items-center gap-3">
-        <!-- Primärer CTA: Anfrageformular -->
-        <a href="kontakt.html"
-           class="inline-flex items-center bg-gray-800 text-white px-7 py-3 rounded-full font-semibold shadow-md hover:bg-gray-700 transform hover:scale-105 transition">
-          Jetzt Kennenlerngespräch vereinbaren
-        </a>
-        <!-- Sekundär: Zum Offertenkonfigurator -->
-        <a href="offerte.html"
-           class="inline-flex items-center bg-white text-gray-900 px-6 py-3 rounded-full font-semibold shadow hover:shadow-md border border-gray-200 hover:bg-gray-50 transition">
-          Richtpreis berechnen
-        </a>
-      </div>
-
-      <!-- Direktkontakt / Social Icons -->
-      <div class="mt-5">
-        <p class="text-sm text-gray-600 mb-2">Oder schreib uns direkt:</p>
-        <div class="flex items-center gap-3">
-          <a href="https://wa.me/41797511754" target="_blank" rel="noopener" rel="noopener" aria-label="WhatsApp"
-             class="bg-green-500 p-3 rounded-full shadow hover:shadow-md transition">
-            <img src="/assets/icons/whatsapp.svg" width="22" height="22" alt="WhatsApp">
-          </a>
-          <a href="tel:+41797511754" aria-label="Telefon"
-             class="bg-blue-600 p-3 rounded-full shadow hover:shadow-md transition">
-            <img src="/assets/icons/phone.svg" width="22" height="22" alt="Telefon">
-          </a>
-          <a href="mailto:info@kesslershots.ch" aria-label="E-Mail"
-             class="bg-gray-700 p-3 rounded-full shadow hover:shadow-md transition">
-            <img src="/assets/icons/mail.svg" width="22" height="22" alt="E-Mail">
-          </a>
-          <a href="https://www.instagram.com/kesslershots_wedding/" target="_blank" rel="noopener" aria-label="Instagram"
-             class="bg-pink-600 p-3 rounded-full shadow hover:shadow-md transition">
-            <img src="/assets/icons/instagram.svg" width="22" height="22" alt="Instagram">
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-  <!-- Grosses Einzelbild -->
+<!-- Grosses Einzelbild -->
   <section class="py-20 bg-white">
     <div class="max-w-screen-xl mx-auto px-4">
       <div class="feature-wrap overflow-hidden rounded-xl shadow-2xl"><picture><source type="image/avif" srcset="/assets/img/kuss-stirn-garten-160.avif 160w, /assets/img/kuss-stirn-garten-320.avif 320w, /assets/img/kuss-stirn-garten-640.avif 640w, /assets/img/kuss-stirn-garten-960.avif 960w, /assets/img/kuss-stirn-garten-1280.avif 1280w, /assets/img/kuss-stirn-garten-1600.avif 1600w, /assets/img/kuss-stirn-garten-1920.avif 1920w, /assets/img/kuss-stirn-garten-2560.avif 2560w, /assets/img/kuss-stirn-garten-3200.avif 3200w, /assets/img/kuss-stirn-garten-3840.avif 3840w" sizes="(min-width: 1280px) 1248px, 100vw"><source type="image/webp" srcset="/assets/img/kuss-stirn-garten-160.webp 160w, /assets/img/kuss-stirn-garten-320.webp 320w, /assets/img/kuss-stirn-garten-640.webp 640w, /assets/img/kuss-stirn-garten-960.webp 960w, /assets/img/kuss-stirn-garten-1280.webp 1280w, /assets/img/kuss-stirn-garten-1600.webp 1600w, /assets/img/kuss-stirn-garten-1920.webp 1920w, /assets/img/kuss-stirn-garten-2560.webp 2560w, /assets/img/kuss-stirn-garten-3200.webp 3200w, /assets/img/kuss-stirn-garten-3840.webp 3840w" sizes="(min-width: 1280px) 1248px, 100vw"><img src="/Kuss-Stirn-Garten.jpg" alt="Bräutigam küsst die Braut auf die Stirn im Garten – Hochzeitsfotograf Ostschweiz" class="feature-img w-full h-full object-cover" width="3840" height="2160" decoding="async" loading="lazy"></picture></div>
@@ -819,23 +941,58 @@
 
   <div class="border-t-2 border-gray-300 w-3/4 mx-auto my-20"></div>
 
-  <!-- Portfolio -->
+  <!-- Portfolio: durchmischte Collage aus mehreren echten Hochzeiten -->
   <section id="portfolio" class="py-20 bg-cream">
     <div class="max-w-7xl mx-auto px-4">
-      <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800">Portfolio</h2>
-      <p class="text-lg text-center text-gray-600 mt-3 max-w-2xl mx-auto">Einblicke in echte Hochzeiten – Emotionen, Details und ungestellte Momente.</p>
-      <div class="portfolio-mosaic grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-12">
-        <figure class="mosaic-big overflow-hidden rounded-xl shadow-md"><picture><source type="image/avif" srcset="/assets/img/brautpaar-reben-stirn-160.avif 160w, /assets/img/brautpaar-reben-stirn-320.avif 320w, /assets/img/brautpaar-reben-stirn-640.avif 640w, /assets/img/brautpaar-reben-stirn-960.avif 960w, /assets/img/brautpaar-reben-stirn-1280.avif 1280w, /assets/img/brautpaar-reben-stirn-1600.avif 1600w, /assets/img/brautpaar-reben-stirn-1920.avif 1920w, /assets/img/brautpaar-reben-stirn-2560.avif 2560w, /assets/img/brautpaar-reben-stirn-3072.avif 3072w" sizes="(min-width: 1024px) 50vw, (min-width: 768px) 66vw, 100vw"><source type="image/webp" srcset="/assets/img/brautpaar-reben-stirn-160.webp 160w, /assets/img/brautpaar-reben-stirn-320.webp 320w, /assets/img/brautpaar-reben-stirn-640.webp 640w, /assets/img/brautpaar-reben-stirn-960.webp 960w, /assets/img/brautpaar-reben-stirn-1280.webp 1280w, /assets/img/brautpaar-reben-stirn-1600.webp 1600w, /assets/img/brautpaar-reben-stirn-1920.webp 1920w, /assets/img/brautpaar-reben-stirn-2560.webp 2560w, /assets/img/brautpaar-reben-stirn-3072.webp 3072w" sizes="(min-width: 1024px) 50vw, (min-width: 768px) 66vw, 100vw"><img src="/Brautpaar-Reben-Stirn.jpg" alt="Brautpaar Stirn an Stirn im Gegenlicht in den Reben – Hochzeitsfotograf Ostschweiz" class="w-full h-72 object-cover" width="3072" height="3840" decoding="async" loading="lazy"></picture></figure>
-        <figure class="overflow-hidden rounded-xl shadow-md"><picture><source type="image/avif" srcset="/assets/img/brautpaar-kuss-wange-160.avif 160w, /assets/img/brautpaar-kuss-wange-320.avif 320w, /assets/img/brautpaar-kuss-wange-640.avif 640w, /assets/img/brautpaar-kuss-wange-960.avif 960w, /assets/img/brautpaar-kuss-wange-1280.avif 1280w, /assets/img/brautpaar-kuss-wange-1600.avif 1600w, /assets/img/brautpaar-kuss-wange-1920.avif 1920w, /assets/img/brautpaar-kuss-wange-2560.avif 2560w, /assets/img/brautpaar-kuss-wange-3072.avif 3072w" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/brautpaar-kuss-wange-160.webp 160w, /assets/img/brautpaar-kuss-wange-320.webp 320w, /assets/img/brautpaar-kuss-wange-640.webp 640w, /assets/img/brautpaar-kuss-wange-960.webp 960w, /assets/img/brautpaar-kuss-wange-1280.webp 1280w, /assets/img/brautpaar-kuss-wange-1600.webp 1600w, /assets/img/brautpaar-kuss-wange-1920.webp 1920w, /assets/img/brautpaar-kuss-wange-2560.webp 2560w, /assets/img/brautpaar-kuss-wange-3072.webp 3072w" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"><img src="/Brautpaar-Kuss-Wange.jpg" alt="Bräutigam mit Hut küsst die Braut auf die Wange – Hochzeitsfotograf Ostschweiz" class="w-full h-72 object-cover" width="3072" height="3840" decoding="async" loading="lazy"></picture></figure>        <figure class="overflow-hidden rounded-xl shadow-md"><picture><source type="image/avif" srcset="/assets/img/braut-fenster-ruecken-160.avif 160w, /assets/img/braut-fenster-ruecken-320.avif 320w, /assets/img/braut-fenster-ruecken-640.avif 640w, /assets/img/braut-fenster-ruecken-960.avif 960w, /assets/img/braut-fenster-ruecken-1280.avif 1280w, /assets/img/braut-fenster-ruecken-1600.avif 1600w, /assets/img/braut-fenster-ruecken-1920.avif 1920w, /assets/img/braut-fenster-ruecken-2560.avif 2560w" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/braut-fenster-ruecken-160.webp 160w, /assets/img/braut-fenster-ruecken-320.webp 320w, /assets/img/braut-fenster-ruecken-640.webp 640w, /assets/img/braut-fenster-ruecken-960.webp 960w, /assets/img/braut-fenster-ruecken-1280.webp 1280w, /assets/img/braut-fenster-ruecken-1600.webp 1600w, /assets/img/braut-fenster-ruecken-1920.webp 1920w, /assets/img/braut-fenster-ruecken-2560.webp 2560w" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"><img src="/Braut-Fenster-Ruecken.jpg" alt="Braut im Spitzenkleid am Fenster beim Getting Ready – Hochzeitsfotograf Ostschweiz" class="w-full h-72 object-cover" width="2560" height="3840" decoding="async" loading="lazy"></picture></figure>        <figure class="overflow-hidden rounded-xl shadow-md"><picture><source type="image/avif" srcset="/assets/img/braut-see-herbst-160.avif 160w, /assets/img/braut-see-herbst-320.avif 320w, /assets/img/braut-see-herbst-640.avif 640w, /assets/img/braut-see-herbst-960.avif 960w, /assets/img/braut-see-herbst-1280.avif 1280w, /assets/img/braut-see-herbst-1600.avif 1600w, /assets/img/braut-see-herbst-1920.avif 1920w, /assets/img/braut-see-herbst-2560.avif 2560w" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/braut-see-herbst-160.webp 160w, /assets/img/braut-see-herbst-320.webp 320w, /assets/img/braut-see-herbst-640.webp 640w, /assets/img/braut-see-herbst-960.webp 960w, /assets/img/braut-see-herbst-1280.webp 1280w, /assets/img/braut-see-herbst-1600.webp 1600w, /assets/img/braut-see-herbst-1920.webp 1920w, /assets/img/braut-see-herbst-2560.webp 2560w" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"><img src="/Braut-See-Herbst.jpg" alt="Braut mit Pampas-Strauss vor herbstlichem Seeblick – Hochzeitsfotograf Ostschweiz" class="w-full h-72 object-cover" width="2560" height="3840" decoding="async" loading="lazy"></picture></figure>
-        <figure class="overflow-hidden rounded-xl shadow-md"><picture><source type="image/avif" srcset="/assets/img/braeutigam-mantel-see-160.avif 160w, /assets/img/braeutigam-mantel-see-320.avif 320w, /assets/img/braeutigam-mantel-see-640.avif 640w, /assets/img/braeutigam-mantel-see-960.avif 960w, /assets/img/braeutigam-mantel-see-1280.avif 1280w, /assets/img/braeutigam-mantel-see-1600.avif 1600w, /assets/img/braeutigam-mantel-see-1920.avif 1920w, /assets/img/braeutigam-mantel-see-2560.avif 2560w, /assets/img/braeutigam-mantel-see-3072.avif 3072w" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/braeutigam-mantel-see-160.webp 160w, /assets/img/braeutigam-mantel-see-320.webp 320w, /assets/img/braeutigam-mantel-see-640.webp 640w, /assets/img/braeutigam-mantel-see-960.webp 960w, /assets/img/braeutigam-mantel-see-1280.webp 1280w, /assets/img/braeutigam-mantel-see-1600.webp 1600w, /assets/img/braeutigam-mantel-see-1920.webp 1920w, /assets/img/braeutigam-mantel-see-2560.webp 2560w, /assets/img/braeutigam-mantel-see-3072.webp 3072w" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"><img src="/Braeutigam-Mantel-See.jpg" alt="Bräutigam legt der Braut einen Mantel um, im Hintergrund der See – Hochzeitsfotograf Ostschweiz" class="w-full h-72 object-cover" width="3072" height="3840" decoding="async" loading="lazy"></picture></figure>
-        <figure class="overflow-hidden rounded-xl shadow-md"><picture><source type="image/avif" srcset="/assets/img/brautpaar-see-herbst-160.avif 160w, /assets/img/brautpaar-see-herbst-320.avif 320w, /assets/img/brautpaar-see-herbst-640.avif 640w, /assets/img/brautpaar-see-herbst-960.avif 960w, /assets/img/brautpaar-see-herbst-1280.avif 1280w, /assets/img/brautpaar-see-herbst-1600.avif 1600w, /assets/img/brautpaar-see-herbst-1920.avif 1920w, /assets/img/brautpaar-see-herbst-2560.avif 2560w" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/brautpaar-see-herbst-160.webp 160w, /assets/img/brautpaar-see-herbst-320.webp 320w, /assets/img/brautpaar-see-herbst-640.webp 640w, /assets/img/brautpaar-see-herbst-960.webp 960w, /assets/img/brautpaar-see-herbst-1280.webp 1280w, /assets/img/brautpaar-see-herbst-1600.webp 1600w, /assets/img/brautpaar-see-herbst-1920.webp 1920w, /assets/img/brautpaar-see-herbst-2560.webp 2560w" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"><img src="/Brautpaar-See-Herbst.jpg" alt="Braut legt die Hand auf die Schulter des Bräutigams am See – Hochzeitsfotograf Ostschweiz" class="w-full h-72 object-cover" width="2560" height="3840" decoding="async" loading="lazy"></picture></figure>        <figure class="overflow-hidden rounded-xl shadow-md"><picture><source type="image/avif" srcset="/assets/img/braeutigam-strahlt-160.avif 160w, /assets/img/braeutigam-strahlt-320.avif 320w, /assets/img/braeutigam-strahlt-640.avif 640w, /assets/img/braeutigam-strahlt-960.avif 960w, /assets/img/braeutigam-strahlt-1280.avif 1280w, /assets/img/braeutigam-strahlt-1600.avif 1600w, /assets/img/braeutigam-strahlt-1920.avif 1920w, /assets/img/braeutigam-strahlt-2560.avif 2560w, /assets/img/braeutigam-strahlt-3072.avif 3072w" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/braeutigam-strahlt-160.webp 160w, /assets/img/braeutigam-strahlt-320.webp 320w, /assets/img/braeutigam-strahlt-640.webp 640w, /assets/img/braeutigam-strahlt-960.webp 960w, /assets/img/braeutigam-strahlt-1280.webp 1280w, /assets/img/braeutigam-strahlt-1600.webp 1600w, /assets/img/braeutigam-strahlt-1920.webp 1920w, /assets/img/braeutigam-strahlt-2560.webp 2560w, /assets/img/braeutigam-strahlt-3072.webp 3072w" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"><img src="/Braeutigam-strahlt.jpg" alt="Bräutigam strahlt seine Braut an – Hochzeitsreportage Ostschweiz" class="w-full h-72 object-cover" width="3072" height="3840" decoding="async" loading="lazy"></picture></figure>        <figure class="mosaic-big overflow-hidden rounded-xl shadow-md"><picture><source type="image/avif" srcset="/assets/img/kuss-scheune-lichterkette-160.avif 160w, /assets/img/kuss-scheune-lichterkette-320.avif 320w, /assets/img/kuss-scheune-lichterkette-640.avif 640w, /assets/img/kuss-scheune-lichterkette-960.avif 960w, /assets/img/kuss-scheune-lichterkette-1280.avif 1280w, /assets/img/kuss-scheune-lichterkette-1600.avif 1600w, /assets/img/kuss-scheune-lichterkette-1920.avif 1920w, /assets/img/kuss-scheune-lichterkette-2560.avif 2560w, /assets/img/kuss-scheune-lichterkette-3200.avif 3200w, /assets/img/kuss-scheune-lichterkette-3840.avif 3840w" sizes="(min-width: 1024px) 50vw, (min-width: 768px) 66vw, 100vw"><source type="image/webp" srcset="/assets/img/kuss-scheune-lichterkette-160.webp 160w, /assets/img/kuss-scheune-lichterkette-320.webp 320w, /assets/img/kuss-scheune-lichterkette-640.webp 640w, /assets/img/kuss-scheune-lichterkette-960.webp 960w, /assets/img/kuss-scheune-lichterkette-1280.webp 1280w, /assets/img/kuss-scheune-lichterkette-1600.webp 1600w, /assets/img/kuss-scheune-lichterkette-1920.webp 1920w, /assets/img/kuss-scheune-lichterkette-2560.webp 2560w, /assets/img/kuss-scheune-lichterkette-3200.webp 3200w, /assets/img/kuss-scheune-lichterkette-3840.webp 3840w" sizes="(min-width: 1024px) 50vw, (min-width: 768px) 66vw, 100vw"><img src="/Kuss-Scheune-Lichterkette.jpg" alt="Brautpaar küsst sich vor einer Scheune mit Lichterketten – Hochzeitsfotograf Ostschweiz" class="w-full h-72 object-cover" width="3840" height="2560" decoding="async" loading="lazy"></picture></figure>
-        <figure class="overflow-hidden rounded-xl shadow-md"><picture><source type="image/avif" srcset="/assets/img/couple-shooting-wiese-160.avif 160w, /assets/img/couple-shooting-wiese-320.avif 320w, /assets/img/couple-shooting-wiese-640.avif 640w, /assets/img/couple-shooting-wiese-960.avif 960w, /assets/img/couple-shooting-wiese-1280.avif 1280w, /assets/img/couple-shooting-wiese-1600.avif 1600w, /assets/img/couple-shooting-wiese-1920.avif 1920w, /assets/img/couple-shooting-wiese-2560.avif 2560w, /assets/img/couple-shooting-wiese-3072.avif 3072w" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/couple-shooting-wiese-160.webp 160w, /assets/img/couple-shooting-wiese-320.webp 320w, /assets/img/couple-shooting-wiese-640.webp 640w, /assets/img/couple-shooting-wiese-960.webp 960w, /assets/img/couple-shooting-wiese-1280.webp 1280w, /assets/img/couple-shooting-wiese-1600.webp 1600w, /assets/img/couple-shooting-wiese-1920.webp 1920w, /assets/img/couple-shooting-wiese-2560.webp 2560w, /assets/img/couple-shooting-wiese-3072.webp 3072w" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"><img src="/Couple-Shooting-Wiese.jpg" alt="Couple Shooting im hohen Gras zur Golden Hour – Hochzeitsfotograf Ostschweiz" class="w-full h-72 object-cover" width="3072" height="3840" decoding="async" loading="lazy"></picture></figure>
-        <figure class="overflow-hidden rounded-xl shadow-md"><picture><source type="image/avif" srcset="/assets/img/kuss-stirn-garten-160.avif 160w, /assets/img/kuss-stirn-garten-320.avif 320w, /assets/img/kuss-stirn-garten-640.avif 640w, /assets/img/kuss-stirn-garten-960.avif 960w, /assets/img/kuss-stirn-garten-1280.avif 1280w, /assets/img/kuss-stirn-garten-1600.avif 1600w, /assets/img/kuss-stirn-garten-1920.avif 1920w, /assets/img/kuss-stirn-garten-2560.avif 2560w, /assets/img/kuss-stirn-garten-3200.avif 3200w, /assets/img/kuss-stirn-garten-3840.avif 3840w" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/kuss-stirn-garten-160.webp 160w, /assets/img/kuss-stirn-garten-320.webp 320w, /assets/img/kuss-stirn-garten-640.webp 640w, /assets/img/kuss-stirn-garten-960.webp 960w, /assets/img/kuss-stirn-garten-1280.webp 1280w, /assets/img/kuss-stirn-garten-1600.webp 1600w, /assets/img/kuss-stirn-garten-1920.webp 1920w, /assets/img/kuss-stirn-garten-2560.webp 2560w, /assets/img/kuss-stirn-garten-3200.webp 3200w, /assets/img/kuss-stirn-garten-3840.webp 3840w" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"><img src="/Kuss-Stirn-Garten.jpg" alt="Bräutigam küsst die Braut auf die Stirn – Hochzeitsfotograf Ostschweiz" class="w-full h-72 object-cover" width="3840" height="2160" decoding="async" loading="lazy"></picture></figure>
-        <figure class="overflow-hidden rounded-xl shadow-md"><picture><source type="image/avif" srcset="/assets/img/ringbox-holztisch-160.avif 160w, /assets/img/ringbox-holztisch-320.avif 320w, /assets/img/ringbox-holztisch-640.avif 640w, /assets/img/ringbox-holztisch-960.avif 960w, /assets/img/ringbox-holztisch-1280.avif 1280w, /assets/img/ringbox-holztisch-1600.avif 1600w, /assets/img/ringbox-holztisch-1920.avif 1920w, /assets/img/ringbox-holztisch-2560.avif 2560w" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/ringbox-holztisch-160.webp 160w, /assets/img/ringbox-holztisch-320.webp 320w, /assets/img/ringbox-holztisch-640.webp 640w, /assets/img/ringbox-holztisch-960.webp 960w, /assets/img/ringbox-holztisch-1280.webp 1280w, /assets/img/ringbox-holztisch-1600.webp 1600w, /assets/img/ringbox-holztisch-1920.webp 1920w, /assets/img/ringbox-holztisch-2560.webp 2560w" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"><img src="/Ringbox-Holztisch.jpg" alt="Eheringe in einer Ringbox auf einem rustikalen Holztisch – Hochzeitsfotograf Ostschweiz" class="w-full h-72 object-cover" width="2560" height="3840" decoding="async" loading="lazy"></picture></figure>
-        <figure class="overflow-hidden rounded-xl shadow-md"><picture><source type="image/avif" srcset="/assets/img/brautpaar-tanz-zuerich-160.avif 160w, /assets/img/brautpaar-tanz-zuerich-320.avif 320w, /assets/img/brautpaar-tanz-zuerich-640.avif 640w, /assets/img/brautpaar-tanz-zuerich-960.avif 960w, /assets/img/brautpaar-tanz-zuerich-1280.avif 1280w, /assets/img/brautpaar-tanz-zuerich-1600.avif 1600w, /assets/img/brautpaar-tanz-zuerich-1920.avif 1920w, /assets/img/brautpaar-tanz-zuerich-2560.avif 2560w, /assets/img/brautpaar-tanz-zuerich-3200.avif 3200w, /assets/img/brautpaar-tanz-zuerich-3840.avif 3840w" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/brautpaar-tanz-zuerich-160.webp 160w, /assets/img/brautpaar-tanz-zuerich-320.webp 320w, /assets/img/brautpaar-tanz-zuerich-640.webp 640w, /assets/img/brautpaar-tanz-zuerich-960.webp 960w, /assets/img/brautpaar-tanz-zuerich-1280.webp 1280w, /assets/img/brautpaar-tanz-zuerich-1600.webp 1600w, /assets/img/brautpaar-tanz-zuerich-1920.webp 1920w, /assets/img/brautpaar-tanz-zuerich-2560.webp 2560w, /assets/img/brautpaar-tanz-zuerich-3200.webp 3200w, /assets/img/brautpaar-tanz-zuerich-3840.webp 3840w" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"><img src="/Brautpaar-Tanz-Zuerich.jpg" alt="Brautpaar tanzt am Limmatufer in Zürich – Hochzeitsfotograf Ostschweiz" class="w-full h-72 object-cover" width="3840" height="2560" decoding="async" loading="lazy"></picture></figure>
+      <div class="text-center">
+        <span class="inline-block px-3 py-1 rounded-full bg-white text-gray-700 text-sm shadow">Portfolio</span>
+        <h2 class="mt-4 text-3xl md:text-4xl font-bold text-gray-800">Echte Hochzeiten, echte Momente</h2>
+        <p class="text-lg text-gray-600 mt-3 max-w-2xl mx-auto">Vom Getting Ready bis zum Fest: ein Blick in Hochzeiten, die wir begleiten durften. Tippt auf ein Bild, um es gross zu sehen.</p>
+      </div>
+      <div class="pf-masonry mt-12" id="pf-masonry">
+        <figure><picture><source type="image/avif" srcset="/assets/img/brautpaar-kuss-gegenlicht-garten-160.avif 160w, /assets/img/brautpaar-kuss-gegenlicht-garten-320.avif 320w, /assets/img/brautpaar-kuss-gegenlicht-garten-640.avif 640w, /assets/img/brautpaar-kuss-gegenlicht-garten-960.avif 960w, /assets/img/brautpaar-kuss-gegenlicht-garten-1280.avif 1280w, /assets/img/brautpaar-kuss-gegenlicht-garten-1600.avif 1600w, /assets/img/brautpaar-kuss-gegenlicht-garten-1920.avif 1920w, /assets/img/brautpaar-kuss-gegenlicht-garten-2560.avif 2560w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/brautpaar-kuss-gegenlicht-garten-160.webp 160w, /assets/img/brautpaar-kuss-gegenlicht-garten-320.webp 320w, /assets/img/brautpaar-kuss-gegenlicht-garten-640.webp 640w, /assets/img/brautpaar-kuss-gegenlicht-garten-960.webp 960w, /assets/img/brautpaar-kuss-gegenlicht-garten-1280.webp 1280w, /assets/img/brautpaar-kuss-gegenlicht-garten-1600.webp 1600w, /assets/img/brautpaar-kuss-gegenlicht-garten-1920.webp 1920w, /assets/img/brautpaar-kuss-gegenlicht-garten-2560.webp 2560w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><img src="/fotos/portfolio/Brautpaar-Kuss-Gegenlicht-Garten.jpg" alt="Bräutigam mit Hut küsst die Braut im Gegenlicht in einem Garten" class="pf-img" width="2560" height="2048" decoding="async" loading="lazy"></picture><figcaption>Paarshooting</figcaption></figure>
+        <figure><picture><source type="image/avif" srcset="/assets/img/braut-ohrringe-getting-ready-160.avif 160w, /assets/img/braut-ohrringe-getting-ready-320.avif 320w, /assets/img/braut-ohrringe-getting-ready-640.avif 640w, /assets/img/braut-ohrringe-getting-ready-960.avif 960w, /assets/img/braut-ohrringe-getting-ready-1280.avif 1280w, /assets/img/braut-ohrringe-getting-ready-1600.avif 1600w, /assets/img/braut-ohrringe-getting-ready-1707.avif 1707w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/braut-ohrringe-getting-ready-160.webp 160w, /assets/img/braut-ohrringe-getting-ready-320.webp 320w, /assets/img/braut-ohrringe-getting-ready-640.webp 640w, /assets/img/braut-ohrringe-getting-ready-960.webp 960w, /assets/img/braut-ohrringe-getting-ready-1280.webp 1280w, /assets/img/braut-ohrringe-getting-ready-1600.webp 1600w, /assets/img/braut-ohrringe-getting-ready-1707.webp 1707w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><img src="/fotos/portfolio/Braut-Ohrringe-Getting-Ready.jpg" alt="Braut legt beim Getting Ready lächelnd ihre Ohrringe an" class="pf-img" width="1707" height="2560" decoding="async" loading="lazy"></picture><figcaption>Getting Ready</figcaption></figure>
+        <figure><picture><source type="image/avif" srcset="/assets/img/eheringe-ringbox-holz-160.avif 160w, /assets/img/eheringe-ringbox-holz-320.avif 320w, /assets/img/eheringe-ringbox-holz-640.avif 640w, /assets/img/eheringe-ringbox-holz-960.avif 960w, /assets/img/eheringe-ringbox-holz-1280.avif 1280w, /assets/img/eheringe-ringbox-holz-1600.avif 1600w, /assets/img/eheringe-ringbox-holz-1707.avif 1707w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/eheringe-ringbox-holz-160.webp 160w, /assets/img/eheringe-ringbox-holz-320.webp 320w, /assets/img/eheringe-ringbox-holz-640.webp 640w, /assets/img/eheringe-ringbox-holz-960.webp 960w, /assets/img/eheringe-ringbox-holz-1280.webp 1280w, /assets/img/eheringe-ringbox-holz-1600.webp 1600w, /assets/img/eheringe-ringbox-holz-1707.webp 1707w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><img src="/fotos/portfolio/Eheringe-Ringbox-Holz.jpg" alt="Eheringe in einer Ringbox aus Holz mit Gravur «We do»" class="pf-img" width="1707" height="2560" decoding="async" loading="lazy"></picture><figcaption>Details</figcaption></figure>
+        <figure><picture><source type="image/avif" srcset="/assets/img/brautpaar-auszug-baender-spalier-160.avif 160w, /assets/img/brautpaar-auszug-baender-spalier-320.avif 320w, /assets/img/brautpaar-auszug-baender-spalier-640.avif 640w, /assets/img/brautpaar-auszug-baender-spalier-960.avif 960w, /assets/img/brautpaar-auszug-baender-spalier-1280.avif 1280w, /assets/img/brautpaar-auszug-baender-spalier-1600.avif 1600w, /assets/img/brautpaar-auszug-baender-spalier-1920.avif 1920w, /assets/img/brautpaar-auszug-baender-spalier-2048.avif 2048w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/brautpaar-auszug-baender-spalier-160.webp 160w, /assets/img/brautpaar-auszug-baender-spalier-320.webp 320w, /assets/img/brautpaar-auszug-baender-spalier-640.webp 640w, /assets/img/brautpaar-auszug-baender-spalier-960.webp 960w, /assets/img/brautpaar-auszug-baender-spalier-1280.webp 1280w, /assets/img/brautpaar-auszug-baender-spalier-1600.webp 1600w, /assets/img/brautpaar-auszug-baender-spalier-1920.webp 1920w, /assets/img/brautpaar-auszug-baender-spalier-2048.webp 2048w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><img src="/fotos/portfolio/Brautpaar-Auszug-Baender-Spalier.jpg" alt="Brautpaar zieht nach der Trauung lachend durch ein Spalier aus Bändern" class="pf-img" width="2048" height="2560" decoding="async" loading="lazy"></picture><figcaption>Auszug</figcaption></figure>
+        <figure><picture><source type="image/avif" srcset="/assets/img/brautpaar-lacht-holztuer-160.avif 160w, /assets/img/brautpaar-lacht-holztuer-320.avif 320w, /assets/img/brautpaar-lacht-holztuer-640.avif 640w, /assets/img/brautpaar-lacht-holztuer-960.avif 960w, /assets/img/brautpaar-lacht-holztuer-1280.avif 1280w, /assets/img/brautpaar-lacht-holztuer-1600.avif 1600w, /assets/img/brautpaar-lacht-holztuer-1920.avif 1920w, /assets/img/brautpaar-lacht-holztuer-2560.avif 2560w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/brautpaar-lacht-holztuer-160.webp 160w, /assets/img/brautpaar-lacht-holztuer-320.webp 320w, /assets/img/brautpaar-lacht-holztuer-640.webp 640w, /assets/img/brautpaar-lacht-holztuer-960.webp 960w, /assets/img/brautpaar-lacht-holztuer-1280.webp 1280w, /assets/img/brautpaar-lacht-holztuer-1600.webp 1600w, /assets/img/brautpaar-lacht-holztuer-1920.webp 1920w, /assets/img/brautpaar-lacht-holztuer-2560.webp 2560w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><img src="/fotos/portfolio/Brautpaar-lacht-Holztuer.jpg" alt="Brautpaar lacht ausgelassen vor einer dunklen Holztür" class="pf-img" width="2560" height="2048" decoding="async" loading="lazy"></picture><figcaption>Paarshooting</figcaption></figure>
+        <figure><picture><source type="image/avif" srcset="/assets/img/braeutigam-einstecktuch-getting-ready-160.avif 160w, /assets/img/braeutigam-einstecktuch-getting-ready-320.avif 320w, /assets/img/braeutigam-einstecktuch-getting-ready-640.avif 640w, /assets/img/braeutigam-einstecktuch-getting-ready-960.avif 960w, /assets/img/braeutigam-einstecktuch-getting-ready-1280.avif 1280w, /assets/img/braeutigam-einstecktuch-getting-ready-1600.avif 1600w, /assets/img/braeutigam-einstecktuch-getting-ready-1920.avif 1920w, /assets/img/braeutigam-einstecktuch-getting-ready-2048.avif 2048w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/braeutigam-einstecktuch-getting-ready-160.webp 160w, /assets/img/braeutigam-einstecktuch-getting-ready-320.webp 320w, /assets/img/braeutigam-einstecktuch-getting-ready-640.webp 640w, /assets/img/braeutigam-einstecktuch-getting-ready-960.webp 960w, /assets/img/braeutigam-einstecktuch-getting-ready-1280.webp 1280w, /assets/img/braeutigam-einstecktuch-getting-ready-1600.webp 1600w, /assets/img/braeutigam-einstecktuch-getting-ready-1920.webp 1920w, /assets/img/braeutigam-einstecktuch-getting-ready-2048.webp 2048w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><img src="/fotos/portfolio/Braeutigam-Einstecktuch-Getting-Ready.jpg" alt="Bräutigam richtet vor der Hochzeit sein Einstecktuch" class="pf-img" width="2048" height="2560" decoding="async" loading="lazy"></picture><figcaption>Getting Ready</figcaption></figure>
+        <figure><picture><source type="image/avif" srcset="/assets/img/kirchliche-trauung-kuss-altar-160.avif 160w, /assets/img/kirchliche-trauung-kuss-altar-320.avif 320w, /assets/img/kirchliche-trauung-kuss-altar-640.avif 640w, /assets/img/kirchliche-trauung-kuss-altar-960.avif 960w, /assets/img/kirchliche-trauung-kuss-altar-1280.avif 1280w, /assets/img/kirchliche-trauung-kuss-altar-1600.avif 1600w, /assets/img/kirchliche-trauung-kuss-altar-1613.avif 1613w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/kirchliche-trauung-kuss-altar-160.webp 160w, /assets/img/kirchliche-trauung-kuss-altar-320.webp 320w, /assets/img/kirchliche-trauung-kuss-altar-640.webp 640w, /assets/img/kirchliche-trauung-kuss-altar-960.webp 960w, /assets/img/kirchliche-trauung-kuss-altar-1280.webp 1280w, /assets/img/kirchliche-trauung-kuss-altar-1600.webp 1600w, /assets/img/kirchliche-trauung-kuss-altar-1613.webp 1613w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><img src="/fotos/portfolio/Kirchliche-Trauung-Kuss-Altar.jpg" alt="Brautpaar küsst sich bei der kirchlichen Trauung vor dem Altar" class="pf-img" width="1613" height="2560" decoding="async" loading="lazy"></picture><figcaption>Trauung</figcaption></figure>
+        <figure><picture><source type="image/avif" srcset="/assets/img/hochzeitsspiel-schuhspiel-braeutigam-160.avif 160w, /assets/img/hochzeitsspiel-schuhspiel-braeutigam-320.avif 320w, /assets/img/hochzeitsspiel-schuhspiel-braeutigam-640.avif 640w, /assets/img/hochzeitsspiel-schuhspiel-braeutigam-960.avif 960w, /assets/img/hochzeitsspiel-schuhspiel-braeutigam-1280.avif 1280w, /assets/img/hochzeitsspiel-schuhspiel-braeutigam-1600.avif 1600w, /assets/img/hochzeitsspiel-schuhspiel-braeutigam-1920.avif 1920w, /assets/img/hochzeitsspiel-schuhspiel-braeutigam-2048.avif 2048w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/hochzeitsspiel-schuhspiel-braeutigam-160.webp 160w, /assets/img/hochzeitsspiel-schuhspiel-braeutigam-320.webp 320w, /assets/img/hochzeitsspiel-schuhspiel-braeutigam-640.webp 640w, /assets/img/hochzeitsspiel-schuhspiel-braeutigam-960.webp 960w, /assets/img/hochzeitsspiel-schuhspiel-braeutigam-1280.webp 1280w, /assets/img/hochzeitsspiel-schuhspiel-braeutigam-1600.webp 1600w, /assets/img/hochzeitsspiel-schuhspiel-braeutigam-1920.webp 1920w, /assets/img/hochzeitsspiel-schuhspiel-braeutigam-2048.webp 2048w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><img src="/fotos/portfolio/Hochzeitsspiel-Schuhspiel-Braeutigam.jpg" alt="Bräutigam jubelt beim Schuhspiel während der Hochzeitsfeier" class="pf-img" width="2048" height="2560" decoding="async" loading="lazy"></picture><figcaption>Fest</figcaption></figure>
+        <figure><picture><source type="image/avif" srcset="/assets/img/brautstrauss-trockenblumen-160.avif 160w, /assets/img/brautstrauss-trockenblumen-320.avif 320w, /assets/img/brautstrauss-trockenblumen-640.avif 640w, /assets/img/brautstrauss-trockenblumen-960.avif 960w, /assets/img/brautstrauss-trockenblumen-1280.avif 1280w, /assets/img/brautstrauss-trockenblumen-1600.avif 1600w, /assets/img/brautstrauss-trockenblumen-1707.avif 1707w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/brautstrauss-trockenblumen-160.webp 160w, /assets/img/brautstrauss-trockenblumen-320.webp 320w, /assets/img/brautstrauss-trockenblumen-640.webp 640w, /assets/img/brautstrauss-trockenblumen-960.webp 960w, /assets/img/brautstrauss-trockenblumen-1280.webp 1280w, /assets/img/brautstrauss-trockenblumen-1600.webp 1600w, /assets/img/brautstrauss-trockenblumen-1707.webp 1707w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><img src="/fotos/portfolio/Brautstrauss-Trockenblumen.jpg" alt="Brautstrauss aus Trockenblumen und Eukalyptus" class="pf-img" width="1707" height="2560" decoding="async" loading="lazy"></picture><figcaption>Details</figcaption></figure>
+        <figure><picture><source type="image/avif" srcset="/assets/img/brautpaar-hand-in-hand-arkaden-160.avif 160w, /assets/img/brautpaar-hand-in-hand-arkaden-320.avif 320w, /assets/img/brautpaar-hand-in-hand-arkaden-640.avif 640w, /assets/img/brautpaar-hand-in-hand-arkaden-960.avif 960w, /assets/img/brautpaar-hand-in-hand-arkaden-1280.avif 1280w, /assets/img/brautpaar-hand-in-hand-arkaden-1600.avif 1600w, /assets/img/brautpaar-hand-in-hand-arkaden-1920.avif 1920w, /assets/img/brautpaar-hand-in-hand-arkaden-2048.avif 2048w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/brautpaar-hand-in-hand-arkaden-160.webp 160w, /assets/img/brautpaar-hand-in-hand-arkaden-320.webp 320w, /assets/img/brautpaar-hand-in-hand-arkaden-640.webp 640w, /assets/img/brautpaar-hand-in-hand-arkaden-960.webp 960w, /assets/img/brautpaar-hand-in-hand-arkaden-1280.webp 1280w, /assets/img/brautpaar-hand-in-hand-arkaden-1600.webp 1600w, /assets/img/brautpaar-hand-in-hand-arkaden-1920.webp 1920w, /assets/img/brautpaar-hand-in-hand-arkaden-2048.webp 2048w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><img src="/fotos/portfolio/Brautpaar-Hand-in-Hand-Arkaden.jpg" alt="Brautpaar geht Hand in Hand durch sonnige Arkaden und schaut zurück" class="pf-img" width="2048" height="2560" decoding="async" loading="lazy"></picture><figcaption>Paarshooting</figcaption></figure>
+        <figure class="pf-more"><picture><source type="image/avif" srcset="/assets/img/braut-brautkleid-fenster-getting-ready-160.avif 160w, /assets/img/braut-brautkleid-fenster-getting-ready-320.avif 320w, /assets/img/braut-brautkleid-fenster-getting-ready-640.avif 640w, /assets/img/braut-brautkleid-fenster-getting-ready-960.avif 960w, /assets/img/braut-brautkleid-fenster-getting-ready-1280.avif 1280w, /assets/img/braut-brautkleid-fenster-getting-ready-1600.avif 1600w, /assets/img/braut-brautkleid-fenster-getting-ready-1707.avif 1707w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/braut-brautkleid-fenster-getting-ready-160.webp 160w, /assets/img/braut-brautkleid-fenster-getting-ready-320.webp 320w, /assets/img/braut-brautkleid-fenster-getting-ready-640.webp 640w, /assets/img/braut-brautkleid-fenster-getting-ready-960.webp 960w, /assets/img/braut-brautkleid-fenster-getting-ready-1280.webp 1280w, /assets/img/braut-brautkleid-fenster-getting-ready-1600.webp 1600w, /assets/img/braut-brautkleid-fenster-getting-ready-1707.webp 1707w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><img src="/fotos/portfolio/Braut-Brautkleid-Fenster-Getting-Ready.jpg" alt="Braut im Morgenmantel öffnet am Fenster die Hülle ihres Brautkleids" class="pf-img" width="1707" height="2560" decoding="async" loading="lazy"></picture><figcaption>Getting Ready</figcaption></figure>
+        <figure class="pf-more"><picture><source type="image/avif" srcset="/assets/img/brautpaar-lacht-mit-gaesten-fest-160.avif 160w, /assets/img/brautpaar-lacht-mit-gaesten-fest-320.avif 320w, /assets/img/brautpaar-lacht-mit-gaesten-fest-640.avif 640w, /assets/img/brautpaar-lacht-mit-gaesten-fest-960.avif 960w, /assets/img/brautpaar-lacht-mit-gaesten-fest-1280.avif 1280w, /assets/img/brautpaar-lacht-mit-gaesten-fest-1600.avif 1600w, /assets/img/brautpaar-lacht-mit-gaesten-fest-1920.avif 1920w, /assets/img/brautpaar-lacht-mit-gaesten-fest-2560.avif 2560w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/brautpaar-lacht-mit-gaesten-fest-160.webp 160w, /assets/img/brautpaar-lacht-mit-gaesten-fest-320.webp 320w, /assets/img/brautpaar-lacht-mit-gaesten-fest-640.webp 640w, /assets/img/brautpaar-lacht-mit-gaesten-fest-960.webp 960w, /assets/img/brautpaar-lacht-mit-gaesten-fest-1280.webp 1280w, /assets/img/brautpaar-lacht-mit-gaesten-fest-1600.webp 1600w, /assets/img/brautpaar-lacht-mit-gaesten-fest-1920.webp 1920w, /assets/img/brautpaar-lacht-mit-gaesten-fest-2560.webp 2560w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><img src="/fotos/portfolio/Brautpaar-lacht-mit-Gaesten-Fest.jpg" alt="Braut lacht mit dem Bräutigam inmitten der Hochzeitsgäste" class="pf-img" width="2560" height="2048" decoding="async" loading="lazy"></picture><figcaption>Fest</figcaption></figure>
+        <figure class="pf-more"><picture><source type="image/avif" srcset="/assets/img/first-look-braeutigam-strahlt-160.avif 160w, /assets/img/first-look-braeutigam-strahlt-320.avif 320w, /assets/img/first-look-braeutigam-strahlt-640.avif 640w, /assets/img/first-look-braeutigam-strahlt-960.avif 960w, /assets/img/first-look-braeutigam-strahlt-1280.avif 1280w, /assets/img/first-look-braeutigam-strahlt-1600.avif 1600w, /assets/img/first-look-braeutigam-strahlt-1920.avif 1920w, /assets/img/first-look-braeutigam-strahlt-2048.avif 2048w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/first-look-braeutigam-strahlt-160.webp 160w, /assets/img/first-look-braeutigam-strahlt-320.webp 320w, /assets/img/first-look-braeutigam-strahlt-640.webp 640w, /assets/img/first-look-braeutigam-strahlt-960.webp 960w, /assets/img/first-look-braeutigam-strahlt-1280.webp 1280w, /assets/img/first-look-braeutigam-strahlt-1600.webp 1600w, /assets/img/first-look-braeutigam-strahlt-1920.webp 1920w, /assets/img/first-look-braeutigam-strahlt-2048.webp 2048w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><img src="/fotos/portfolio/First-Look-Braeutigam-strahlt.jpg" alt="Bräutigam sieht seine Braut beim First Look zum ersten Mal und strahlt" class="pf-img" width="2048" height="2560" decoding="async" loading="lazy"></picture><figcaption>First Look</figcaption></figure>
+        <figure class="pf-more"><picture><source type="image/avif" srcset="/assets/img/tischdeko-hochzeit-kerzen-trockenblumen-160.avif 160w, /assets/img/tischdeko-hochzeit-kerzen-trockenblumen-320.avif 320w, /assets/img/tischdeko-hochzeit-kerzen-trockenblumen-640.avif 640w, /assets/img/tischdeko-hochzeit-kerzen-trockenblumen-960.avif 960w, /assets/img/tischdeko-hochzeit-kerzen-trockenblumen-1280.avif 1280w, /assets/img/tischdeko-hochzeit-kerzen-trockenblumen-1600.avif 1600w, /assets/img/tischdeko-hochzeit-kerzen-trockenblumen-1920.avif 1920w, /assets/img/tischdeko-hochzeit-kerzen-trockenblumen-2560.avif 2560w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/tischdeko-hochzeit-kerzen-trockenblumen-160.webp 160w, /assets/img/tischdeko-hochzeit-kerzen-trockenblumen-320.webp 320w, /assets/img/tischdeko-hochzeit-kerzen-trockenblumen-640.webp 640w, /assets/img/tischdeko-hochzeit-kerzen-trockenblumen-960.webp 960w, /assets/img/tischdeko-hochzeit-kerzen-trockenblumen-1280.webp 1280w, /assets/img/tischdeko-hochzeit-kerzen-trockenblumen-1600.webp 1600w, /assets/img/tischdeko-hochzeit-kerzen-trockenblumen-1920.webp 1920w, /assets/img/tischdeko-hochzeit-kerzen-trockenblumen-2560.webp 2560w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><img src="/fotos/portfolio/Tischdeko-Hochzeit-Kerzen-Trockenblumen.jpg" alt="Hochzeitstisch mit Kerzen, Trockenblumen und Menükarte" class="pf-img" width="2560" height="1707" decoding="async" loading="lazy"></picture><figcaption>Details</figcaption></figure>
+        <figure class="pf-more"><picture><source type="image/avif" srcset="/assets/img/braeutigam-manschettenknoepfe-anzug-160.avif 160w, /assets/img/braeutigam-manschettenknoepfe-anzug-320.avif 320w, /assets/img/braeutigam-manschettenknoepfe-anzug-640.avif 640w, /assets/img/braeutigam-manschettenknoepfe-anzug-960.avif 960w, /assets/img/braeutigam-manschettenknoepfe-anzug-1280.avif 1280w, /assets/img/braeutigam-manschettenknoepfe-anzug-1600.avif 1600w, /assets/img/braeutigam-manschettenknoepfe-anzug-1920.avif 1920w, /assets/img/braeutigam-manschettenknoepfe-anzug-2048.avif 2048w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/braeutigam-manschettenknoepfe-anzug-160.webp 160w, /assets/img/braeutigam-manschettenknoepfe-anzug-320.webp 320w, /assets/img/braeutigam-manschettenknoepfe-anzug-640.webp 640w, /assets/img/braeutigam-manschettenknoepfe-anzug-960.webp 960w, /assets/img/braeutigam-manschettenknoepfe-anzug-1280.webp 1280w, /assets/img/braeutigam-manschettenknoepfe-anzug-1600.webp 1600w, /assets/img/braeutigam-manschettenknoepfe-anzug-1920.webp 1920w, /assets/img/braeutigam-manschettenknoepfe-anzug-2048.webp 2048w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><img src="/fotos/portfolio/Braeutigam-Manschettenknoepfe-Anzug.jpg" alt="Bräutigam im grünen Anzug schliesst seine Manschettenknöpfe" class="pf-img" width="2048" height="2560" decoding="async" loading="lazy"></picture><figcaption>Getting Ready</figcaption></figure>
+        <figure class="pf-more"><picture><source type="image/avif" srcset="/assets/img/braut-umarmung-freundin-gratulation-160.avif 160w, /assets/img/braut-umarmung-freundin-gratulation-320.avif 320w, /assets/img/braut-umarmung-freundin-gratulation-640.avif 640w, /assets/img/braut-umarmung-freundin-gratulation-960.avif 960w, /assets/img/braut-umarmung-freundin-gratulation-1280.avif 1280w, /assets/img/braut-umarmung-freundin-gratulation-1600.avif 1600w, /assets/img/braut-umarmung-freundin-gratulation-1920.avif 1920w, /assets/img/braut-umarmung-freundin-gratulation-2560.avif 2560w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/braut-umarmung-freundin-gratulation-160.webp 160w, /assets/img/braut-umarmung-freundin-gratulation-320.webp 320w, /assets/img/braut-umarmung-freundin-gratulation-640.webp 640w, /assets/img/braut-umarmung-freundin-gratulation-960.webp 960w, /assets/img/braut-umarmung-freundin-gratulation-1280.webp 1280w, /assets/img/braut-umarmung-freundin-gratulation-1600.webp 1600w, /assets/img/braut-umarmung-freundin-gratulation-1920.webp 1920w, /assets/img/braut-umarmung-freundin-gratulation-2560.webp 2560w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><img src="/fotos/portfolio/Braut-Umarmung-Freundin-Gratulation.jpg" alt="Braut umarmt eine Freundin bei der Gratulation" class="pf-img" width="2560" height="2048" decoding="async" loading="lazy"></picture><figcaption>Gratulation</figcaption></figure>
+        <figure class="pf-more"><picture><source type="image/avif" srcset="/assets/img/braeutigam-legt-braut-jacke-um-160.avif 160w, /assets/img/braeutigam-legt-braut-jacke-um-320.avif 320w, /assets/img/braeutigam-legt-braut-jacke-um-640.avif 640w, /assets/img/braeutigam-legt-braut-jacke-um-960.avif 960w, /assets/img/braeutigam-legt-braut-jacke-um-1280.avif 1280w, /assets/img/braeutigam-legt-braut-jacke-um-1600.avif 1600w, /assets/img/braeutigam-legt-braut-jacke-um-1920.avif 1920w, /assets/img/braeutigam-legt-braut-jacke-um-2048.avif 2048w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/braeutigam-legt-braut-jacke-um-160.webp 160w, /assets/img/braeutigam-legt-braut-jacke-um-320.webp 320w, /assets/img/braeutigam-legt-braut-jacke-um-640.webp 640w, /assets/img/braeutigam-legt-braut-jacke-um-960.webp 960w, /assets/img/braeutigam-legt-braut-jacke-um-1280.webp 1280w, /assets/img/braeutigam-legt-braut-jacke-um-1600.webp 1600w, /assets/img/braeutigam-legt-braut-jacke-um-1920.webp 1920w, /assets/img/braeutigam-legt-braut-jacke-um-2048.webp 2048w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><img src="/fotos/portfolio/Braeutigam-legt-Braut-Jacke-um.jpg" alt="Bräutigam legt der Braut eine warme Jacke um die Schultern" class="pf-img" width="2048" height="2560" decoding="async" loading="lazy"></picture><figcaption>Paarshooting</figcaption></figure>
+        <figure class="pf-more"><picture><source type="image/avif" srcset="/assets/img/apero-buffet-hochzeit-scheune-160.avif 160w, /assets/img/apero-buffet-hochzeit-scheune-320.avif 320w, /assets/img/apero-buffet-hochzeit-scheune-640.avif 640w, /assets/img/apero-buffet-hochzeit-scheune-960.avif 960w, /assets/img/apero-buffet-hochzeit-scheune-1280.avif 1280w, /assets/img/apero-buffet-hochzeit-scheune-1600.avif 1600w, /assets/img/apero-buffet-hochzeit-scheune-1707.avif 1707w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/apero-buffet-hochzeit-scheune-160.webp 160w, /assets/img/apero-buffet-hochzeit-scheune-320.webp 320w, /assets/img/apero-buffet-hochzeit-scheune-640.webp 640w, /assets/img/apero-buffet-hochzeit-scheune-960.webp 960w, /assets/img/apero-buffet-hochzeit-scheune-1280.webp 1280w, /assets/img/apero-buffet-hochzeit-scheune-1600.webp 1600w, /assets/img/apero-buffet-hochzeit-scheune-1707.webp 1707w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><img src="/fotos/portfolio/Apero-Buffet-Hochzeit-Scheune.jpg" alt="Apéro-Buffet mit Häppchen und Blumen in einer Scheune" class="pf-img" width="1707" height="2560" decoding="async" loading="lazy"></picture><figcaption>Apéro</figcaption></figure>
+        <figure class="pf-more"><picture><source type="image/avif" srcset="/assets/img/braeutigam-trauzeuge-warten-aussicht-160.avif 160w, /assets/img/braeutigam-trauzeuge-warten-aussicht-320.avif 320w, /assets/img/braeutigam-trauzeuge-warten-aussicht-640.avif 640w, /assets/img/braeutigam-trauzeuge-warten-aussicht-960.avif 960w, /assets/img/braeutigam-trauzeuge-warten-aussicht-1280.avif 1280w, /assets/img/braeutigam-trauzeuge-warten-aussicht-1600.avif 1600w, /assets/img/braeutigam-trauzeuge-warten-aussicht-1920.avif 1920w, /assets/img/braeutigam-trauzeuge-warten-aussicht-2048.avif 2048w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/braeutigam-trauzeuge-warten-aussicht-160.webp 160w, /assets/img/braeutigam-trauzeuge-warten-aussicht-320.webp 320w, /assets/img/braeutigam-trauzeuge-warten-aussicht-640.webp 640w, /assets/img/braeutigam-trauzeuge-warten-aussicht-960.webp 960w, /assets/img/braeutigam-trauzeuge-warten-aussicht-1280.webp 1280w, /assets/img/braeutigam-trauzeuge-warten-aussicht-1600.webp 1600w, /assets/img/braeutigam-trauzeuge-warten-aussicht-1920.webp 1920w, /assets/img/braeutigam-trauzeuge-warten-aussicht-2048.webp 2048w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><img src="/fotos/portfolio/Braeutigam-Trauzeuge-warten-Aussicht.jpg" alt="Bräutigam und Trauzeuge warten auf einem Balkon mit Aussicht auf die Braut" class="pf-img" width="2048" height="2560" decoding="async" loading="lazy"></picture><figcaption>Vor der Trauung</figcaption></figure>
+        <figure class="pf-more"><picture><source type="image/avif" srcset="/assets/img/brautpaar-hand-in-hand-abend-garten-160.avif 160w, /assets/img/brautpaar-hand-in-hand-abend-garten-320.avif 320w, /assets/img/brautpaar-hand-in-hand-abend-garten-640.avif 640w, /assets/img/brautpaar-hand-in-hand-abend-garten-960.avif 960w, /assets/img/brautpaar-hand-in-hand-abend-garten-1280.avif 1280w, /assets/img/brautpaar-hand-in-hand-abend-garten-1600.avif 1600w, /assets/img/brautpaar-hand-in-hand-abend-garten-1920.avif 1920w, /assets/img/brautpaar-hand-in-hand-abend-garten-2560.avif 2560w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><source type="image/webp" srcset="/assets/img/brautpaar-hand-in-hand-abend-garten-160.webp 160w, /assets/img/brautpaar-hand-in-hand-abend-garten-320.webp 320w, /assets/img/brautpaar-hand-in-hand-abend-garten-640.webp 640w, /assets/img/brautpaar-hand-in-hand-abend-garten-960.webp 960w, /assets/img/brautpaar-hand-in-hand-abend-garten-1280.webp 1280w, /assets/img/brautpaar-hand-in-hand-abend-garten-1600.webp 1600w, /assets/img/brautpaar-hand-in-hand-abend-garten-1920.webp 1920w, /assets/img/brautpaar-hand-in-hand-abend-garten-2560.webp 2560w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"><img src="/fotos/portfolio/Brautpaar-Hand-in-Hand-Abend-Garten.jpg" alt="Brautpaar geht im Abendlicht Hand in Hand durch einen Garten" class="pf-img" width="2560" height="2048" decoding="async" loading="lazy"></picture><figcaption>Abend</figcaption></figure>
+      </div>
+      <div class="pf-toggle-wrap"><button type="button" class="pf-toggle" aria-controls="pf-masonry" aria-expanded="false">Alle 20 Bilder zeigen</button></div>
+      <div class="story-end">
+        <p>Wie würde eure Geschichte aussehen?</p>
+        <div class="story-end-ctas">
+          <a href="/kontakt.html" class="v-btn story-btn-dark">Datum anfragen</a>
+          <a href="/offerte.html" class="v-btn story-btn-light">Preis berechnen</a>
+        </div>
       </div>
     </div>
   </section>
+  <script>
+    // Phones show the first photos; the rest load only after a tap on the button.
+    (function () {
+      var box = document.getElementById('pf-masonry');
+      var btn = document.querySelector('.pf-toggle');
+      btn.addEventListener('click', function () {
+        box.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.parentNode.hidden = true;
+      });
+    })();
+  </script>
 
 <!-- Blog: die drei neuesten Beiträge -->
 <section id="blog" class="py-16 bg-white">
@@ -873,7 +1030,7 @@
         Unsere <strong>Hochzeitsfotografie in St. Gallen, Appenzell, im Rheintal und in der ganzen Ostschweiz</strong> gibt es in drei Paketen – und bei jeder Hochzeit fotografieren wir <strong>immer zu zweit</strong>:
         das <em>Mini-Paket</em> (2h) für kleine standesamtliche Hochzeiten ab <strong>1’400 CHF</strong>, das beliebte <em>Bestseller-Paket</em> (bis zu 4h) ab <strong>2’400 CHF</strong>
         und die ganztägige <a href="#preise" class="text-blue-600 hover:underline">Hochzeitsreportage</a> im <em>Rundum-Sorglos-Paket</em> (bis zu 12h) ab <strong>4’800 CHF</strong>.
-        Zusatzstunden kosten 300 CHF. Im <a href="offerte.html" class="text-blue-600 hover:underline">Offertenkonfigurator</a> seht ihr sofort euren unverbindlichen Richtpreis, inklusive Extras und Fahrspesen.
+        Zusatzstunden kosten 300 CHF. Im <a href="/offerte.html" class="text-blue-600 hover:underline">Offertenkonfigurator</a> seht ihr sofort euren unverbindlichen Richtpreis, inklusive Extras und Fahrspesen.
       </p>
     </details>
 
@@ -881,11 +1038,11 @@
     <details class="bg-gray-100 p-4 rounded-md shadow-sm">
       <summary class="cursor-pointer text-lg font-medium">Wie läuft der Buchungsprozess ab?</summary>
       <p class="mt-2 text-gray-700">
-        Stellt euch zuerst im <a href="offerte.html" class="text-blue-600 hover:underline">Offertenkonfigurator</a> euer Wunschpaket zusammen und schickt uns die Anfrage – oder schreibt uns über das Kontaktformular oder per WhatsApp.
+        Stellt euch zuerst im <a href="/offerte.html" class="text-blue-600 hover:underline">Offertenkonfigurator</a> euer Wunschpaket zusammen und schickt uns die Anfrage – oder schreibt uns über das Kontaktformular oder per WhatsApp.
         Danach vereinbaren wir ein <strong>kostenloses Erstgespräch</strong> – telefonisch oder persönlich. 
         Dort besprechen wir eure Wünsche, den Ablauf und geben euch Tipps zur <em>Timeline</em> und zu den besten Foto-Spots. 
         Anschliessend erhaltet ihr eine verbindliche, individuelle Offerte und könnt euch euer gewünschtes <a href="#preise" class="text-blue-600 hover:underline">Paket</a> sichern. 
-        👉 <a href="kontakt.html" class="text-blue-600 hover:underline">Jetzt Kennenlerngespräch vereinbaren</a>.
+        👉 <a href="/kontakt.html" class="text-blue-600 hover:underline">Jetzt Kennenlerngespräch vereinbaren</a>.
       </p>
     </details>
 
@@ -914,7 +1071,7 @@
     <details class="bg-gray-100 p-4 rounded-md shadow-sm">
       <summary class="cursor-pointer text-lg font-medium">Was kostet die Anfahrt?</summary>
       <p class="mt-2 text-gray-700">
-        Die Fahrspesen berechnen wir mit 0.75 CHF pro Kilometer ab Altenrhein, hin und zurück. Im <a href="offerte.html" class="text-blue-600 hover:underline">Offertenkonfigurator</a> gebt ihr einfach PLZ oder Ort ein und seht die Fahrspesen sofort.
+        Die Fahrspesen berechnen wir mit 0.75 CHF pro Kilometer ab Altenrhein, hin und zurück. Im <a href="/offerte.html" class="text-blue-600 hover:underline">Offertenkonfigurator</a> gebt ihr einfach PLZ oder Ort ein und seht die Fahrspesen sofort.
         Hochzeiten fotografieren wir in der ganzen Schweiz – von St. Gallen und dem Thurgau bis nach Zürich oder Bern.
       </p>
     </details>
@@ -960,7 +1117,7 @@
           <p>Kesslershots · Jérôme Kessler<br>Am See 2, 9423 Altenrhein</p>
           <p><a href="tel:+41797511754" class="hover:text-white">+41 79 751 17 54</a></p>
           <p><a href="mailto:info@kesslershots.ch" class="hover:text-white">info@kesslershots.ch</a></p>
-          <p><a href="https://wa.me/41797511754" target="_blank" rel="noopener" rel="noopener" class="hover:text-white">WhatsApp</a> · <a href="https://www.instagram.com/kesslershots_wedding/" target="_blank" rel="noopener" class="hover:text-white">Instagram</a> · <a href="https://www.facebook.com/kesslershots" target="_blank" rel="noopener" class="hover:text-white">Facebook</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Kesslershots&amp;query_place_id=ChIJbbs1qlhKmoURHuFj1uYiH5k" target="_blank" rel="noopener" class="hover:text-white">Google</a></p>
+          <p><a href="https://wa.me/41797511754" target="_blank" rel="noopener" class="hover:text-white">WhatsApp</a> · <a href="https://www.instagram.com/kesslershots_wedding/" target="_blank" rel="noopener" class="hover:text-white">Instagram</a> · <a href="https://www.facebook.com/kesslershots" target="_blank" rel="noopener" class="hover:text-white">Facebook</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Kesslershots&amp;query_place_id=ChIJbbs1qlhKmoURHuFj1uYiH5k" target="_blank" rel="noopener" class="hover:text-white">Google</a></p>
         </address>
       </div>
     </div>
