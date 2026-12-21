@@ -31,7 +31,13 @@ FORM = contact_server.ContactForm(
     os.environ.get("TELEGRAM_CHAT_ID", ""),
     os.environ.get("TELEGRAM_API_BASE"),
 )
-REDIRECTS = json.loads((PROJECT / "server" / "redirects.json").read_text())
+# Like the server, leave out redirects from a folder's index.html to the folder:
+# nginx would loop on them (see modules/services/kesslershots/default.nix).
+REDIRECTS = {
+    old: new
+    for old, new in json.loads((PROJECT / "server" / "redirects.json").read_text()).items()
+    if old != new.rstrip("/") + "/index.html"
+}
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
