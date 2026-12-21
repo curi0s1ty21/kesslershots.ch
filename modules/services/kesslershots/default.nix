@@ -21,7 +21,13 @@
     isSet = value: value != null && value != "";
     # Old addresses (the former blog, pages of the previous site) -> new ones.
     # scripts/serve.py reads the same file.
-    redirects = builtins.fromJSON (builtins.readFile ../../../server/redirects.json);
+    # nginx serves a folder like /blog/ by rewriting it internally to
+    # /blog/index.html. A redirect from /blog/index.html back to /blog/ would
+    # then send browsers in an endless loop, so such entries are left out.
+    loopsBack = from: to: from == "${lib.removeSuffix "/" to}/index.html";
+    redirects =
+      lib.filterAttrs (from: to: !(loopsBack from to))
+      (builtins.fromJSON (builtins.readFile ../../../server/redirects.json));
     telegram = isSet cfg.telegramBotToken && isSet cfg.telegramChatId;
   in {
     config = lib.mkIf cfg.enabled (lib.mkMerge [
