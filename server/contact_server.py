@@ -25,6 +25,16 @@ import uuid
 PATH = "/api/contact"
 SENT = "/kontakt.html?sent=1"
 FAILED = "/kontakt.html?error=1"
+# The free wedding guide uses the same form handler with fewer questions.
+GUIDE_INTENT = "Hochzeitsguide"
+GUIDE_SENT = "/hochzeitsguide/danke/"
+GUIDE_FAILED = "/hochzeitsguide/?error=1#guide-form"
+GUIDE_DEFAULTS = {
+    "lastname": "–",
+    "phone": "–",
+    "package": "Hochzeitsguide",
+    "message": "Hat den Gratis-Hochzeitsguide angefordert.",
+}
 MAX_BODY = 64 * 1024
 # Field name -> (label in the Telegram message, longest accepted value, required)
 FIELDS = {
@@ -72,17 +82,22 @@ class ContactForm:
         if form.get("_honey", [""])[0]:
             return SENT
 
+        guide = form.get("intent", [""])[0].strip() == GUIDE_INTENT
+        sent, failed = (GUIDE_SENT, GUIDE_FAILED) if guide else (SENT, FAILED)
+
         fields = {}
         for name, (_, longest, required) in FIELDS.items():
             value = form.get(name, [""])[0].strip()
+            if guide and not value:
+                value = GUIDE_DEFAULTS.get(name, "")
             if len(value) > longest or (required and not value):
-                return FAILED
+                return failed
             fields[name] = value
         if not EMAIL.fullmatch(fields["email"]) or "privacy" not in form:
-            return FAILED
+            return failed
         if not self._allowed(ip):
             log("Rate limit reached, message rejected")
-            return FAILED
+            return failed
 
         entry = {
             "id": uuid.uuid4().hex,
@@ -94,12 +109,12 @@ class ContactForm:
             self._save(entry)
         except OSError as error:
             log(f"Could not save message: {error.strerror}")
-            return FAILED
+            return failed
         log(f"Saved message {entry['id']}")
 
         if self.bot_token and self.chat_id:
             threading.Thread(target=self._notify, args=(entry,), daemon=True).start()
-        return SENT
+        return sent
 
     def _allowed(self, ip):
         now = time.monotonic()
@@ -129,7 +144,10 @@ class ContactForm:
                 os.fsync(out.fileno())
 
     def _notify(self, entry):
-        lines = ["Neue Anfrage über das Kontaktformular", ""]
+        if entry["intent"] == GUIDE_INTENT:
+            lines = ["Neuer Download: Gratis-Hochzeitsguide", ""]
+        else:
+            lines = ["Neue Anfrage über das Kontaktformular", ""]
         for name, (label, _, _) in FIELDS.items():
             if entry[name] and name != "message":
                 lines.append(f"{label}: {entry[name]}")

@@ -33,6 +33,9 @@ def sizes_for(tag):
     """How wide an image is on screen, from its classes. Must follow the layout."""
     rules = [
         (r"\bhero-img\b", "100vw"),
+        (r"\bguide-cover\b", "(min-width: 1700px) 420px, (min-width: 1280px) 370px, 320px"),
+        (r"\bguide-fan\b", "(min-width: 1024px) 520px, 85vw"),
+        (r"\bguide-page\b", "(min-width: 768px) 640px, 85vw"),
         (r"\bteam-img\b", "(min-width: 1024px) 280px, 58vw"),
         (r"\bpf-img\b", "(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"),
         (r"\bblog-hero\b", "(min-width: 1024px) 896px, 100vw"),
